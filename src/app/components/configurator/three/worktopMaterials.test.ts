@@ -38,4 +38,25 @@ describe("worktop materials", () => {
     expect(worktop.roughnessMap).toBeNull();
     brushedMap.dispose();
   });
+
+  it("restores the individual original gray of every tagged board type", () => {
+    const root = new Group();
+    const darkBoard = createWorktopSurfaceMaterial({
+      color: 0x4b4b48,
+      metalness: 0.04,
+      roughness: 0.82,
+      envMapIntensity: 1,
+    });
+    root.add(new Mesh(new BoxGeometry(1, 1, 1), darkBoard));
+    const brushedMap = createBrushedSteelRoughnessMap();
+
+    applyWorktopMaterial(root, "stainless", brushedMap);
+    expect(darkBoard.color.getHex()).toBe(worktopMaterialValues.stainless.color);
+
+    applyWorktopMaterial(root, "gray", brushedMap);
+    expect(darkBoard.color.getHex()).toBe(0x4b4b48);
+    expect(darkBoard.metalness).toBe(0.04);
+    expect(darkBoard.roughness).toBe(0.82);
+    brushedMap.dispose();
+  });
 });

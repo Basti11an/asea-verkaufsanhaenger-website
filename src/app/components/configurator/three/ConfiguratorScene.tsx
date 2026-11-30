@@ -111,8 +111,7 @@ function addCountertop(parent: Group, startX: number, endX: number, centerZ: num
 function createGasCabinetBoardUnit() {
   const unit = new Group();
   unit.name = "ASEA_GasCabinetBoardUnit";
-  const worktop = createWorktopSurfaceMaterial();
-  const board = new MeshStandardMaterial({ color: 0x777a75, roughness: 0.52, metalness: 0.55 });
+  const board = createWorktopSurfaceMaterial();
   const startX = centimetersToWorldX(0);
   const endX = centimetersToWorldX(71);
   const width = endX - startX;
@@ -120,9 +119,8 @@ function createGasCabinetBoardUnit() {
   const centerZ = -0.7;
   const frontZ = -0.415;
 
-  // Only the top participates in the material selection. The closed front and
-  // side panel retain their original gray finish.
-  addBox(unit, [width, 0.04, 0.6], [centerX, 0.83, centerZ], worktop);
+  // The complete board construction participates in the material selection.
+  addBox(unit, [width, 0.04, 0.6], [centerX, 0.83, centerZ], board);
   addBox(unit, [width, 0.81, 0.03], [centerX, 0.405, frontZ], board);
   addBox(unit, [0.03, 0.81, 0.57], [endX - 0.015, 0.405, centerZ - 0.015], board);
   return unit;
@@ -359,7 +357,7 @@ function createCounterFurniture(
   const furniture = new Group();
   furniture.name = `ASEA_${side}_CounterFurniture`;
   const panelMaterial = side === "closed-wall"
-    ? new MeshStandardMaterial({ color: 0x4b4b48, roughness: 0.82, metalness: 0.04 })
+    ? createWorktopSurfaceMaterial({ color: 0x4b4b48, roughness: 0.82, metalness: 0.04, envMapIntensity: 1 })
     : null;
   const freeIntervals = getCountertopIntervals(state, side);
   const centerZ = side === "closed-wall" ? -0.7 : 0.7;

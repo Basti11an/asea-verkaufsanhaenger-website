@@ -13,24 +13,33 @@ import {
 export type WorktopMaterial = "gray" | "stainless";
 
 const worktopSurfaceTag = "aseaWorktopSurface";
+const originalGrayTag = "aseaOriginalGrayAppearance";
 
-const grayAppearance = {
+type SurfaceAppearance = {
+  color: number;
+  metalness: number;
+  roughness: number;
+  envMapIntensity: number;
+};
+
+const grayAppearance: SurfaceAppearance = {
   color: 0x777a75,
   metalness: 0.55,
   roughness: 0.52,
   envMapIntensity: 1,
-} as const;
+};
 
-const stainlessAppearance = {
+const stainlessAppearance: SurfaceAppearance = {
   color: 0xb9bcb8,
   metalness: 0.86,
   roughness: 0.55,
   envMapIntensity: 0.82,
-} as const;
+};
 
-export function createWorktopSurfaceMaterial() {
-  const material = new MeshStandardMaterial(grayAppearance);
+export function createWorktopSurfaceMaterial(originalGray: SurfaceAppearance = grayAppearance) {
+  const material = new MeshStandardMaterial(originalGray);
   material.userData[worktopSurfaceTag] = true;
+  material.userData[originalGrayTag] = { ...originalGray };
   return material;
 }
 
@@ -65,12 +74,14 @@ export function applyWorktopMaterial(
   selection: WorktopMaterial,
   brushedSteelRoughnessMap: Texture,
 ) {
-  const appearance = selection === "stainless" ? stainlessAppearance : grayAppearance;
   root.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     const materials = Array.isArray(object.material) ? object.material : [object.material];
     materials.forEach((material) => {
       if (!(material instanceof MeshStandardMaterial) || material.userData[worktopSurfaceTag] !== true) return;
+      const appearance = selection === "stainless"
+        ? stainlessAppearance
+        : material.userData[originalGrayTag] as SurfaceAppearance;
       material.color.setHex(appearance.color);
       material.metalness = appearance.metalness;
       material.roughness = appearance.roughness;

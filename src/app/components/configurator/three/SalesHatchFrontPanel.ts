@@ -1,4 +1,5 @@
-import { BoxGeometry, Group, Mesh, MeshStandardMaterial } from "three";
+import { BoxGeometry, Group, Mesh } from "three";
+import { createWorktopSurfaceMaterial } from "./worktopMaterials";
 
 export const salesHatchFrontPanelGeometry = {
   width: 3.56,
@@ -11,11 +12,7 @@ export function createSalesHatchFrontPanel() {
   const panel = new Group();
   panel.name = "ASEA_SalesHatchFrontPanel";
 
-  const material = new MeshStandardMaterial({
-    color: 0x777a75,
-    roughness: 0.52,
-    metalness: 0.55,
-  });
+  const material = createWorktopSurfaceMaterial();
 
   const mesh = new Mesh(
     new BoxGeometry(

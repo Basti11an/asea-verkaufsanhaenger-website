@@ -201,7 +201,7 @@ const copy = {
   categoryHygiene: ["Hygiene", "Hygiene", "Hygiena"],
   categoryWorktops: ["Arbeitsflächen Material", "Worktop material", "Materiál pracovných plôch"],
   worktopMaterialStainless: ["Edelstahl", "Stainless steel", "Nerezová oceľ"],
-  worktopMaterialGray: ["Grau", "Grey", "Sivá"],
+  worktopMaterialGray: ["Graue Holzplatten", "Grey wood panels", "Sivé drevené dosky"],
   categoryCabinets: ["Schränke", "Cabinets", "Skrinky"],
   scrollProductsLeft: ["Produkte nach links", "Scroll products left", "Produkty doľava"],
   scrollProductsRight: ["Produkte nach rechts", "Scroll products right", "Produkty doprava"],
