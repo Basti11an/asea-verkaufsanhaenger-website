@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAdminData } from '../../context/AdminDataContext';
 import { ReferenceCard } from '../references/ReferenceCard';
 import { getApprovedReferencesForModel } from '../../lib/referenceUtils';
-import type { PublicModel } from '../../data/modelCatalog';
+import { getModelCategoryInfo, getModelCategoryPath, type PublicModel } from '../../data/modelCatalog';
 
 interface ModelDetailPageProps {
   model: PublicModel;
@@ -15,24 +15,55 @@ interface ModelDetailPageProps {
 
 export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const { references } = useAdminData();
 
   const images = model.images.length ? model.images : [model.image];
   const modelReferences = getApprovedReferencesForModel(references, model.referenceModelName ?? model.name, 2);
+  const categoryInfo = getModelCategoryInfo(model.category);
+  const categoryName = categoryInfo?.translations[lang].name ?? model.referenceModelName;
+  const categoryPath = getModelCategoryPath(model.category, lang);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#f8f7f3] to-white">
-      {/* Breadcrumb / Back Navigation */}
       <div className="glass border-b border-[#b08a57]/20 sticky top-[92px] z-40 backdrop-blur-xl">
-        <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24 py-4">
-          <button
-            onClick={() => onNavigate('models')}
-            className="flex items-center gap-2 text-[#77756f] hover:text-[#2f2f2d] transition-colors duration-300 group"
+        <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24 py-3">
+          <nav aria-label={t('models_breadcrumb_label')} className="mb-2 flex flex-wrap items-center gap-2 text-xs text-[#77756f] sm:text-sm">
+            <a
+              href={lang === 'de' ? '/modelle' : `/${lang}/modelle`}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate('models');
+              }}
+              className="hover:text-[#2f2f2d]"
+            >
+              {t('models_hero_title')}
+            </a>
+            <ChevronRight size={13} aria-hidden="true" />
+            <a
+              href={categoryPath}
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate('model-category', { category: model.category });
+              }}
+              className="hover:text-[#2f2f2d]"
+            >
+              {categoryName}
+            </a>
+            <ChevronRight size={13} aria-hidden="true" />
+            <span className="font-medium text-[#2f2f2d]" aria-current="page">{model.name}</span>
+          </nav>
+          <a
+            href={categoryPath}
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('model-category', { category: model.category });
+            }}
+            className="inline-flex items-center gap-2 text-sm text-[#77756f] transition-colors hover:text-[#2f2f2d]"
           >
-            <ArrowLeft className="group-hover:-translate-x-1 transition-transform" size={20} />
+            <ArrowLeft size={17} aria-hidden="true" />
             <span className="font-medium">{t('detail_back')}</span>
-          </button>
+          </a>
         </div>
       </div>
 

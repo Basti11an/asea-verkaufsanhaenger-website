@@ -8,6 +8,32 @@ const sourceHtml = await readFile(path.join(distDirectory, 'index.html'), 'utf8'
 const modelCatalog = JSON.parse(await readFile(path.join(projectRoot, 'src', 'app', 'data', 'modelCatalog.json'), 'utf8'));
 const siteOrigin = 'https://asea-anhaenger.com';
 const ogImage = `${siteOrigin}/images/asea-startseite-verkaufsanhaenger.jpg`;
+const categoryCatalog = [
+  {
+    id: 'sales', slug: 'verkaufsanhaenger', image: '/images/models/verkaufsanhaenger/20240717_120015.jpg',
+    translations: {
+      de: { name: 'Verkaufsanhänger', description: 'Verkaufsanhänger für Gastronomie und Verkauf, persönlich beraten und passend zum geplanten Einsatz abgestimmt.', seoTitle: 'Verkaufsanhänger Modelle | ASEA', seoDescription: 'Entdecken Sie die Verkaufsanhänger von ASEA mit Originalfotos, technischen Daten und persönlicher Beratung.' },
+      en: { name: 'Sales trailers', description: 'Sales trailers for catering and retail, with personal advice and equipment coordinated for the intended use.', seoTitle: 'Sales trailer models | ASEA', seoDescription: 'Discover ASEA sales trailers with original photos, technical details and personal advice.' },
+      sk: { name: 'Predajné prívesy', description: 'Predajné prívesy pre gastronómiu a predaj s osobným poradenstvom a vybavením podľa plánovaného použitia.', seoTitle: 'Modely predajných prívesov | ASEA', seoDescription: 'Objavte predajné prívesy ASEA s originálnymi fotografiami, technickými údajmi a osobným poradenstvom.' },
+    },
+  },
+  {
+    id: 'exhibition', slug: 'praesentationsanhaenger', image: '/images/models/twsp-470t/01-main.jpg',
+    translations: {
+      de: { name: 'Präsentationsanhänger', description: 'Mobile Präsentationslösungen für Messen, Veranstaltungen und professionelle Auftritte vor Ort.', seoTitle: 'Präsentationsanhänger Modelle | ASEA', seoDescription: 'Entdecken Sie Präsentationsanhänger von ASEA für Messen und Veranstaltungen mit Originalfotos und technischen Daten.' },
+      en: { name: 'Presentation trailers', description: 'Mobile presentation solutions for trade fairs, events and a professional appearance on site.', seoTitle: 'Presentation trailer models | ASEA', seoDescription: 'Discover ASEA presentation trailers for trade fairs and events with original photos and technical details.' },
+      sk: { name: 'Prezentačné prívesy', description: 'Mobilné prezentačné riešenia pre veľtrhy, podujatia a profesionálne vystupovanie priamo na mieste.', seoTitle: 'Modely prezentačných prívesov | ASEA', seoDescription: 'Objavte prezentačné prívesy ASEA pre veľtrhy a podujatia s originálnymi fotografiami a technickými údajmi.' },
+    },
+  },
+  {
+    id: 'cooling', slug: 'kuehlanhaenger', image: '/images/models/tfi-300/01-main.jpg',
+    translations: {
+      de: { name: 'Kühlanhänger', description: 'Kühlanhänger für den gekühlten Transport und die sichere Aufbewahrung temperaturempfindlicher Waren.', seoTitle: 'Kühlanhänger Modelle | ASEA', seoDescription: 'Entdecken Sie die TFI Kühlanhänger von ASEA mit Originalfotos, technischen Daten und unterschiedlichen Größen.' },
+      en: { name: 'Refrigerated trailers', description: 'Refrigerated trailers for temperature-controlled transport and the safe storage of sensitive goods.', seoTitle: 'Refrigerated trailer models | ASEA', seoDescription: 'Discover ASEA TFI refrigerated trailers with original photos, technical details and different sizes.' },
+      sk: { name: 'Chladiace prívesy', description: 'Chladiace prívesy na prepravu v chlade a bezpečné skladovanie tovaru citlivého na teplotu.', seoTitle: 'Modely chladiacich prívesov | ASEA', seoDescription: 'Objavte chladiace prívesy ASEA TFI s originálnymi fotografiami, technickými údajmi a rôznymi veľkosťami.' },
+    },
+  },
+];
 
 const basePaths = {
   home: '/', models: '/modelle', equipment: '/ausstattung', about: '/ueber-uns', contact: '/kontakt',
@@ -97,6 +123,21 @@ function modelPath(slug, lang) {
   return lang === 'de' ? basePath : `/${lang}${basePath}`;
 }
 
+function categoryPath(slug, lang) {
+  const basePath = `/modelle/kategorie/${slug}`;
+  return lang === 'de' ? basePath : `/${lang}${basePath}`;
+}
+
+function categoryForModel(model) {
+  return categoryCatalog.find((category) => category.id === model.category);
+}
+
+function alternateCategoryLinks(category) {
+  const links = Object.keys(pages).map((lang) => `<link rel="alternate" hreflang="${languageCodes[lang]}" href="${siteOrigin}${categoryPath(category.slug, lang)}" data-asea-hreflang="${languageCodes[lang]}" />`);
+  links.push(`<link rel="alternate" hreflang="x-default" href="${siteOrigin}${categoryPath(category.slug, 'de')}" data-asea-hreflang="x-default" />`);
+  return links.join('\n    ');
+}
+
 function alternateModelLinks(model) {
   const links = Object.keys(pages).map((lang) => `<link rel="alternate" hreflang="${languageCodes[lang]}" href="${siteOrigin}${modelPath(model.slug, lang)}" data-asea-hreflang="${languageCodes[lang]}" />`);
   links.push(`<link rel="alternate" hreflang="x-default" href="${siteOrigin}${modelPath(model.slug, 'de')}" data-asea-hreflang="x-default" />`);
@@ -105,6 +146,7 @@ function alternateModelLinks(model) {
 
 function modelStructuredData(model, lang, canonicalUrl) {
   const localized = model.translations[lang];
+  const category = categoryForModel(model);
   const organizationId = `${siteOrigin}/#organization`;
   const websiteId = `${siteOrigin}/#website`;
   return JSON.stringify({
@@ -117,7 +159,8 @@ function modelStructuredData(model, lang, canonicalUrl) {
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: navLabels[lang][0], item: `${siteOrigin}${localizedPath('home', lang)}` },
         { '@type': 'ListItem', position: 2, name: pages[lang].models[2], item: `${siteOrigin}${localizedPath('models', lang)}` },
-        { '@type': 'ListItem', position: 3, name: localized.name, item: canonicalUrl },
+        { '@type': 'ListItem', position: 3, name: category.translations[lang].name, item: `${siteOrigin}${categoryPath(category.slug, lang)}` },
+        { '@type': 'ListItem', position: 4, name: localized.name, item: canonicalUrl },
       ] },
     ],
   }).replaceAll('<', '\\u003c');
@@ -126,9 +169,33 @@ function modelStructuredData(model, lang, canonicalUrl) {
 function staticContent(page, lang, heading, intro) {
   const links = navPages.map((navPage, index) => `<a href="${localizedPath(navPage, lang)}" style="color:#765a37;text-decoration:none">${escapeHtml(navLabels[lang][index])}</a>`).join('');
   const modelLinks = page === 'models'
-    ? `<section aria-label="Modelle" style="display:grid;gap:12px;margin-top:40px">${modelCatalog.map((model) => `<a href="${modelPath(model.slug, lang)}">${escapeHtml(model.translations[lang].name)}</a>`).join('')}</section>`
+    ? `<section aria-label="Modelle" style="display:grid;gap:12px;margin-top:40px">${categoryCatalog.map((category) => `<a href="${categoryPath(category.slug, lang)}">${escapeHtml(category.translations[lang].name)}</a>`).join('')}</section>`
     : '';
   return `<!-- SEO_STATIC_START --><div id="root"><main data-seo-static style="min-height:100%;background:#f8f7f3;color:#2f2f2d;font-family:Arial,sans-serif"><header style="padding:24px;border-bottom:2px solid #b08a57"><a href="${localizedPath('home', lang)}" style="color:#161615;font-weight:700;letter-spacing:.14em;text-decoration:none">ASEA Verkaufsanhänger</a></header><section style="max-width:960px;margin:0 auto;padding:72px 24px"><h1 style="font-size:clamp(2rem,5vw,4rem);margin:0 0 24px">${escapeHtml(heading)}</h1><p style="max-width:760px;font-size:1.1rem;line-height:1.7">${escapeHtml(intro)}</p><nav aria-label="Hauptnavigation" style="display:flex;flex-wrap:wrap;gap:20px;margin-top:40px">${links}</nav>${modelLinks}</section></main></div><!-- SEO_STATIC_END -->`;
+}
+
+function categoryStaticContent(category, lang) {
+  const localized = category.translations[lang];
+  const links = modelCatalog
+    .filter((model) => model.category === category.id)
+    .map((model) => `<a href="${modelPath(model.slug, lang)}">${escapeHtml(model.translations[lang].name)}</a>`)
+    .join('');
+  return `<!-- SEO_STATIC_START --><div id="root"><main data-seo-static style="min-height:100%;background:#f8f7f3;color:#2f2f2d;font-family:Arial,sans-serif"><header style="padding:24px;border-bottom:2px solid #b08a57"><a href="${localizedPath('models', lang)}" style="color:#161615;font-weight:700;text-decoration:none">${escapeHtml(pages[lang].models[2])}</a></header><section style="max-width:960px;margin:0 auto;padding:72px 24px"><h1>${escapeHtml(localized.name)}</h1><p>${escapeHtml(localized.description)}</p><nav aria-label="${escapeHtml(localized.name)}" style="display:grid;gap:12px;margin-top:40px">${links}</nav></section></main></div><!-- SEO_STATIC_END -->`;
+}
+
+function categoryStructuredData(category, lang, canonicalUrl) {
+  const localized = category.translations[lang];
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: localized.seoTitle, description: localized.seoDescription, inLanguage: languageCodes[lang] },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: navLabels[lang][0], item: `${siteOrigin}${localizedPath('home', lang)}` },
+        { '@type': 'ListItem', position: 2, name: pages[lang].models[2], item: `${siteOrigin}${localizedPath('models', lang)}` },
+        { '@type': 'ListItem', position: 3, name: localized.name, item: canonicalUrl },
+      ] },
+    ],
+  }).replaceAll('<', '\\u003c');
 }
 
 function buildPage(page, lang) {
@@ -176,6 +243,30 @@ function buildModelPage(model, lang) {
   return html;
 }
 
+function buildCategoryPage(category, lang) {
+  const localized = category.translations[lang];
+  const canonicalUrl = `${siteOrigin}${categoryPath(category.slug, lang)}`;
+  const shareImage = `${siteOrigin}${category.image}`;
+  let html = sourceHtml;
+  html = replaceRequired(html, /<html lang="[^"]+">/, `<html lang="${languageCodes[lang]}">`, 'category html language');
+  html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(localized.seoTitle)}</title>`, 'category title');
+  html = replaceRequired(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${escapeHtml(localized.seoDescription)}" />`, 'category description');
+  html = replaceRequired(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`, 'category canonical');
+  html = html.replace(/\s*<link rel="alternate"[^>]+data-asea-hreflang="[^"]+"\s*\/>/g, '');
+  html = replaceRequired(html, /(<link rel="icon")/, `${alternateCategoryLinks(category)}\n    $1`, 'category favicon marker');
+  html = replaceRequired(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(localized.seoTitle)}" />`, 'category Open Graph title');
+  html = replaceRequired(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s, `<meta property="og:description" content="${escapeHtml(localized.seoDescription)}" />`, 'category Open Graph description');
+  html = replaceRequired(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`, 'category Open Graph URL');
+  html = replaceRequired(html, /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/>/, `<meta property="og:locale" content="${ogLocales[lang]}" />`, 'category Open Graph locale');
+  html = replaceRequired(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${shareImage}" />`, 'category Open Graph image');
+  html = replaceRequired(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(localized.seoTitle)}" />`, 'category Twitter title');
+  html = replaceRequired(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/s, `<meta name="twitter:description" content="${escapeHtml(localized.seoDescription)}" />`, 'category Twitter description');
+  html = replaceRequired(html, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${shareImage}" />`, 'category Twitter image');
+  html = replaceRequired(html, /<script type="application\/ld\+json" data-asea-schema="main">[\s\S]*?<\/script>/, `<script type="application/ld+json" data-asea-schema="main">${categoryStructuredData(category, lang, canonicalUrl)}</script>`, 'category structured data');
+  html = replaceRequired(html, /<!-- SEO_STATIC_START -->[\s\S]*?<!-- SEO_STATIC_END -->/, categoryStaticContent(category, lang), 'category static content');
+  return html;
+}
+
 function buildPrivatePage(title, description, pathname) {
   let html = sourceHtml;
   html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`, 'private title');
@@ -197,6 +288,11 @@ for (const lang of Object.keys(pages)) {
   const modelDirectory = path.join(distDirectory, 'seo', lang, 'models');
   await mkdir(modelDirectory, { recursive: true });
   for (const model of modelCatalog) outputs.push(writeFile(path.join(modelDirectory, `${model.slug}.html`), buildModelPage(model, lang), 'utf8'));
+}
+for (const lang of Object.keys(pages)) {
+  const categoryDirectory = path.join(distDirectory, 'seo', lang, 'categories');
+  await mkdir(categoryDirectory, { recursive: true });
+  for (const category of categoryCatalog) outputs.push(writeFile(path.join(categoryDirectory, `${category.slug}.html`), buildCategoryPage(category, lang), 'utf8'));
 }
 await Promise.all(outputs);
 
@@ -223,6 +319,14 @@ for (const model of modelCatalog) {
     const localized = model.translations[lang];
     const alternates = Object.keys(pages).map((alternateLang) => `    <xhtml:link rel="alternate" hreflang="${languageCodes[alternateLang]}" href="${siteOrigin}${modelPath(model.slug, alternateLang)}" />`).join('\n');
     sitemapRows.push(`  <url>\n    <loc>${canonicalUrl}</loc>\n    <lastmod>2026-11-30</lastmod>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}${modelPath(model.slug, 'de')}" />\n    <image:image><image:loc>${siteOrigin}${model.images[0]}</image:loc><image:title>${escapeHtml(localized.name)}</image:title></image:image>\n  </url>`);
+  }
+}
+for (const category of categoryCatalog) {
+  for (const lang of Object.keys(pages)) {
+    const canonicalUrl = `${siteOrigin}${categoryPath(category.slug, lang)}`;
+    const localized = category.translations[lang];
+    const alternates = Object.keys(pages).map((alternateLang) => `    <xhtml:link rel="alternate" hreflang="${languageCodes[alternateLang]}" href="${siteOrigin}${categoryPath(category.slug, alternateLang)}" />`).join('\n');
+    sitemapRows.push(`  <url>\n    <loc>${canonicalUrl}</loc>\n    <lastmod>2026-12-01</lastmod>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}${categoryPath(category.slug, 'de')}" />\n    <image:image><image:loc>${siteOrigin}${category.image}</image:loc><image:title>${escapeHtml(localized.name)}</image:title></image:image>\n  </url>`);
   }
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapRows.join('\n')}\n</urlset>\n`;

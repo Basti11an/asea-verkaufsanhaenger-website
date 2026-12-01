@@ -207,7 +207,8 @@ describe('central review system', () => {
 
   it('keeps every main public page with a clear h1 source', () => {
     expect(read('src/app/components/pages/HomePage.tsx')).toContain('<h1');
-    expect(read('src/app/components/pages/ModelsPage.tsx')).toContain('<h1 className="sr-only">{t(\'models_hero_title\')}</h1>');
+    expect(read('src/app/components/pages/ModelsPage.tsx')).toContain('<h1');
+    expect(read('src/app/components/pages/ModelCategoryPage.tsx')).toContain('<h1');
     expect(read('src/app/components/pages/EquipmentPage.tsx')).toContain('<h1');
     expect(read('src/app/components/pages/AboutPage.tsx')).toContain('<h1');
     expect(read('src/app/components/pages/ContactPage.tsx')).toContain('<h1');
@@ -235,6 +236,9 @@ describe('central review system', () => {
     expect(sitemap).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/modelle</loc>');
+    expect(sitemap).toContain('<loc>https://asea-anhaenger.com/modelle/kategorie/verkaufsanhaenger</loc>');
+    expect(sitemap).toContain('<loc>https://asea-anhaenger.com/modelle/kategorie/praesentationsanhaenger</loc>');
+    expect(sitemap).toContain('<loc>https://asea-anhaenger.com/modelle/kategorie/kuehlanhaenger</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/ausstattung</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/ueber-uns</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/kontakt</loc>');

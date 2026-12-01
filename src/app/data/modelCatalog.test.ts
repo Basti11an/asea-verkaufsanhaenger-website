@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MODEL_CATALOG } from './modelCatalog';
+import { getModelCategoryPath, MODEL_CATALOG, MODEL_CATEGORIES } from './modelCatalog';
+import { getModelCategoryFromPath } from '../lib/siteRoutes';
 
 describe('model catalog', () => {
   it('contains the required nine models in the correct categories', () => {
@@ -10,6 +11,16 @@ describe('model catalog', () => {
     expect(MODEL_CATALOG.filter((model) => model.category === 'exhibition')).toHaveLength(4);
     expect(MODEL_CATALOG.filter((model) => model.category === 'cooling')).toHaveLength(3);
     expect(new Set(MODEL_CATALOG.map((model) => model.slug)).size).toBe(9);
+  });
+
+  it('provides exactly three category pages without changing the model URLs', () => {
+    expect(MODEL_CATEGORIES.map((category) => category.id)).toEqual(['sales', 'exhibition', 'cooling']);
+    expect(getModelCategoryPath('sales', 'de')).toBe('/modelle/kategorie/verkaufsanhaenger');
+    expect(getModelCategoryPath('exhibition', 'en')).toBe('/en/modelle/kategorie/praesentationsanhaenger');
+    expect(getModelCategoryPath('cooling', 'sk')).toBe('/sk/modelle/kategorie/kuehlanhaenger');
+    expect(getModelCategoryFromPath('/modelle/kategorie/verkaufsanhaenger')).toBe('sales');
+    expect(getModelCategoryFromPath('/en/modelle/kategorie/praesentationsanhaenger')).toBe('exhibition');
+    expect(getModelCategoryFromPath('/sk/modelle/kategorie/kuehlanhaenger')).toBe('cooling');
   });
 
   it('provides complete translations, specifications and local images', () => {

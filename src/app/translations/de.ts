@@ -162,12 +162,17 @@ export const de = {
   models_filter_exhibition: 'Präsentationsanhänger',
   models_filter_cooling: 'Kühlanhänger',
   models_view_details: 'Details ansehen',
+  models_discover: 'Modelle entdecken',
+  models_available_singular: 'verfügbares Modell',
+  models_available_plural: 'verfügbare Modelle',
+  models_back_overview: 'Zurück zur Modellübersicht',
+  models_breadcrumb_label: 'Modellnavigation',
   models_cta_title: "Individuelle Lösungen für Ihre Anforderungen",
   models_cta_desc: "Wir beraten Sie persönlich und stimmen gemeinsam ab, welcher Anhänger zu Ihrem Vorhaben passt.",
   models_cta_button: "Jetzt anfragen",
 
   // Model Detail Page
-  detail_back: 'Zurück zu allen Modellen',
+  detail_back: 'Zurück zur Kategorie',
   detail_price_from: "Preis",
   detail_technical_title: 'Technische Details',
   detail_specs_note: 'Maße und Gewichtsangaben können je nach individueller Ausstattung abweichen. Die verbindlichen technischen Daten werden bei der Angebotserstellung bekannt gegeben.',

@@ -9,6 +9,7 @@ import { Footer } from './components/Footer';
 import { HomePage } from './components/pages/HomePage';
 import { AboutPage } from './components/pages/AboutPage';
 import { ModelsPage } from './components/pages/ModelsPage';
+import { ModelCategoryPage } from './components/pages/ModelCategoryPage';
 import { ModelDetailPage } from './components/pages/ModelDetailPage';
 import { EquipmentPage } from './components/pages/EquipmentPage';
 import { ContactPage } from './components/pages/ContactPage';
@@ -24,8 +25,8 @@ import { PrivacyConsentBanner } from './components/PrivacyConsentBanner';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { hasStatisticsConsent } from './lib/privacyConsent';
 import { getAdminAccess, type AdminAccessStatus } from './lib/adminAuth';
-import { getLanguageFromPath, getLocalizedPath, getModelSlugFromPath, stripLanguagePrefix } from './lib/siteRoutes';
-import { buildPublicModels, getModelPath } from './data/modelCatalog';
+import { getLanguageFromPath, getLocalizedPath, getModelCategoryFromPath, getModelSlugFromPath, stripLanguagePrefix } from './lib/siteRoutes';
+import { buildPublicModels, getModelCategoryInfo, getModelCategoryPath, getModelPath } from './data/modelCatalog';
 
 const ConfiguratorPage = lazy(() =>
   import('./components/pages/ConfiguratorPage').then((module) => ({
@@ -251,6 +252,7 @@ const PATH_PAGES: Record<string, string> = {
 function getPageFromLocation() {
   if (typeof window === 'undefined') return 'home';
 
+  if (getModelCategoryFromPath(window.location.pathname)) return 'model-category';
   if (getModelSlugFromPath(window.location.pathname)) return 'model-detail';
   const normalizedPath = stripLanguagePrefix(window.location.pathname).replace(/\/+$/, '') || '/';
   return PATH_PAGES[normalizedPath] ?? 'notFound';
@@ -327,7 +329,9 @@ function updateLanguageAlternates(page: string, enabled: boolean, navData?: any)
   for (const [hreflang, lang] of alternates) {
     const path = page === 'model-detail' && navData?.model?.slug
       ? getModelPath(navData.model.slug, lang)
-      : getLocalizedPath(page, lang);
+      : page === 'model-category' && navData?.category
+        ? getModelCategoryPath(navData.category, lang)
+        : getLocalizedPath(page, lang);
     if (!path) continue;
 
     const link = document.createElement('link');
@@ -340,7 +344,9 @@ function updateLanguageAlternates(page: string, enabled: boolean, navData?: any)
 
   const fallbackPath = page === 'model-detail' && navData?.model?.slug
     ? getModelPath(navData.model.slug, 'de')
-    : getLocalizedPath(page, 'de');
+    : page === 'model-category' && navData?.category
+      ? getModelCategoryPath(navData.category, 'de')
+      : getLocalizedPath(page, 'de');
   if (fallbackPath) {
     const fallback = document.createElement('link');
     fallback.rel = 'alternate';
@@ -373,6 +379,18 @@ function getSeoForPage(page: string, lang: Lang, navData?: any): SeoConfig {
     };
   }
 
+  if (page === 'model-category' && navData?.category) {
+    const category = getModelCategoryInfo(navData.category);
+    if (category) {
+      const localized = category.translations[lang];
+      return {
+        title: localized.seoTitle,
+        description: localized.seoDescription,
+        path: getModelCategoryPath(category.id, lang),
+      };
+    }
+  }
+
   const base = SEO_CONFIG[page] ?? SEO_CONFIG.home;
   const localized = lang === 'de' ? null : LOCALIZED_SEO[lang][page];
   const localizedPath = getLocalizedPath(page, lang) ?? base.path;
@@ -387,6 +405,10 @@ function getSeoForPage(page: string, lang: Lang, navData?: any): SeoConfig {
 function getBreadcrumbName(page: string, lang: Lang, navData?: any) {
   if (page === 'model-detail' && navData?.model?.name) {
     return String(navData.model.name);
+  }
+
+  if (page === 'model-category' && navData?.category) {
+    return getModelCategoryInfo(navData.category)?.translations[lang].name ?? 'Modelle';
   }
 
   const names: Record<Lang, Record<string, string>> = {
@@ -472,7 +494,40 @@ function buildStructuredData(page: string, seo: SeoConfig, canonicalUrl: string,
       },
     ];
 
-    if (page !== 'home') {
+    if (page === 'model-category' && navData?.category) {
+      itemListElement.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: getBreadcrumbName('models', lang),
+        item: `${SITE_ORIGIN}${getLocalizedPath('models', lang)}`,
+      });
+      itemListElement.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: currentPageName,
+        item: canonicalUrl,
+      });
+    } else if (page === 'model-detail' && navData?.model) {
+      const categoryName = getModelCategoryInfo(navData.model.category)?.translations[lang].name ?? navData.model.referenceModelName;
+      itemListElement.push({
+        '@type': 'ListItem',
+        position: 2,
+        name: getBreadcrumbName('models', lang),
+        item: `${SITE_ORIGIN}${getLocalizedPath('models', lang)}`,
+      });
+      itemListElement.push({
+        '@type': 'ListItem',
+        position: 3,
+        name: categoryName,
+        item: `${SITE_ORIGIN}${getModelCategoryPath(navData.model.category, lang)}`,
+      });
+      itemListElement.push({
+        '@type': 'ListItem',
+        position: 4,
+        name: currentPageName,
+        item: canonicalUrl,
+      });
+    } else if (page !== 'home') {
       itemListElement.push({
         '@type': 'ListItem',
         position: 2,
@@ -509,11 +564,20 @@ function applySeoForPage(page: string, lang: Lang, navData?: any) {
   upsertMetaByProperty('og:type', 'website');
   upsertMetaByProperty('og:site_name', 'ASEA Verkaufsanhänger');
   upsertMetaByProperty('og:locale', lang === 'de' ? 'de_AT' : lang === 'en' ? 'en_GB' : 'sk_SK');
+  const categoryImage = page === 'model-category' && navData?.category
+    ? getModelCategoryInfo(navData.category)?.image
+    : null;
   const shareImage = page === 'model-detail' && navData?.model?.image
     ? navData.model.image.startsWith('http') ? navData.model.image : `${SITE_ORIGIN}${navData.model.image}`
-    : DEFAULT_OG_IMAGE;
+    : categoryImage
+      ? `${SITE_ORIGIN}${categoryImage}`
+      : DEFAULT_OG_IMAGE;
   upsertMetaByProperty('og:image', shareImage);
-  upsertMetaByProperty('og:image:alt', page === 'model-detail' ? navData.model.name : 'ASEA Verkaufsanhänger vor dem Firmenstandort in Waldburg');
+  upsertMetaByProperty('og:image:alt', page === 'model-detail'
+    ? navData.model.name
+    : page === 'model-category'
+      ? getBreadcrumbName(page, lang, navData)
+      : 'ASEA Verkaufsanhänger vor dem Firmenstandort in Waldburg');
   upsertMetaByName('twitter:card', 'summary_large_image');
   upsertMetaByName('twitter:title', seo.title);
   upsertMetaByName('twitter:description', seo.description);
@@ -585,7 +649,14 @@ function AppInner() {
   const activeModel = activeModelSlug
     ? publicModels.find((model) => model.slug === activeModelSlug)
     : null;
-  const effectiveNavData = activeModel ? { ...(navData ?? {}), model: activeModel } : navData;
+  const activeModelCategory = currentPage === 'model-category'
+    ? navData?.category ?? getModelCategoryFromPath(window.location.pathname)
+    : null;
+  const effectiveNavData = activeModel
+    ? { ...(navData ?? {}), model: activeModel }
+    : activeModelCategory
+      ? { ...(navData ?? {}), category: activeModelCategory }
+      : navData;
 
   const handleNavigate = (page: string, data?: any) => {
     setNavData(data ?? null);
@@ -593,7 +664,9 @@ function AppInner() {
 
     const path = page === 'model-detail' && data?.model?.slug
       ? getModelPath(data.model.slug, lang)
-      : getLocalizedPath(page, lang) ?? PAGE_PATHS[page];
+      : page === 'model-category' && data?.category
+        ? getModelCategoryPath(data.category, lang)
+        : getLocalizedPath(page, lang) ?? PAGE_PATHS[page];
 
     if (path && canUseCleanBrowserUrls() && window.location.pathname !== path) {
       try {
@@ -672,11 +745,13 @@ function AppInner() {
   useEffect(() => {
     const localizedPath = currentPage === 'model-detail' && activeModelSlug
       ? getModelPath(activeModelSlug, lang)
-      : getLocalizedPath(currentPage, lang);
+      : currentPage === 'model-category' && activeModelCategory
+        ? getModelCategoryPath(activeModelCategory, lang)
+        : getLocalizedPath(currentPage, lang);
     if (!localizedPath || !canUseCleanBrowserUrls() || window.location.pathname === localizedPath) return;
 
     window.history.replaceState({}, '', `${localizedPath}${window.location.search}${window.location.hash}`);
-  }, [activeModelSlug, currentPage, lang]);
+  }, [activeModelCategory, activeModelSlug, currentPage, lang]);
 
   useEffect(() => {
     applySeoForPage(currentPage, lang, effectiveNavData);
@@ -731,6 +806,10 @@ function AppInner() {
         );
       case 'models':
         return <ModelsPage onNavigate={handleNavigate} />;
+      case 'model-category':
+        return effectiveNavData?.category
+          ? <ModelCategoryPage category={effectiveNavData.category} onNavigate={handleNavigate} />
+          : <ModelsPage onNavigate={handleNavigate} />;
       case 'model-detail':
         return effectiveNavData?.model
           ? <ModelDetailPage model={effectiveNavData.model} onNavigate={handleNavigate} />

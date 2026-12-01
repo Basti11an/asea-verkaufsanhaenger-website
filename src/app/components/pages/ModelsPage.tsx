@@ -1,87 +1,61 @@
-import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from '../figma/ImageWithFallback';
 import { useAdminData } from '../../context/AdminDataContext';
 import { useLanguage } from '../../context/LanguageContext';
-import { buildPublicModels, getModelPath, type ModelCategory } from '../../data/modelCatalog';
+import { buildPublicModels, getModelCategoryPath, MODEL_CATEGORIES } from '../../data/modelCatalog';
 
 interface ModelsPageProps {
   onNavigate: (page: string, data?: any) => void;
 }
 
-type CategoryFilter = 'all' | ModelCategory;
-
 export function ModelsPage({ onNavigate }: ModelsPageProps) {
   const { models: adminModels } = useAdminData();
   const { lang, t } = useLanguage();
-  const [category, setCategory] = useState<CategoryFilter>('all');
   const models = buildPublicModels(adminModels, lang, t);
-  const visibleModels = category === 'all' ? models : models.filter((model) => model.category === category);
-  const filters: { value: CategoryFilter; label: string }[] = [
-    { value: 'all', label: t('models_filter_all') },
-    { value: 'sales', label: t('models_filter_sales') },
-    { value: 'exhibition', label: t('models_filter_exhibition') },
-    { value: 'cooling', label: t('models_filter_cooling') },
-  ];
 
   return (
     <div>
       <section className="gradient-accent pt-10 pb-16 md:pt-14 md:pb-20">
         <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
-          <h1 className="sr-only">{t('models_hero_title')}</h1>
-          <div className="mb-8 flex flex-wrap justify-center gap-2 md:mb-10" aria-label={t('models_filter_label')}>
-            {filters.map((filter) => (
-              <button
-                key={filter.value}
-                type="button"
-                onClick={() => setCategory(filter.value)}
-                aria-pressed={category === filter.value}
-                className={`border px-4 py-2 text-sm font-medium transition-colors ${
-                  category === filter.value
-                    ? 'border-[#2f2f2d] bg-[#2f2f2d] text-white'
-                    : 'border-[#b08a57]/35 bg-white/75 text-[#5f5c56] hover:border-[#b08a57]'
-                }`}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+          <header className="mx-auto mb-9 max-w-3xl text-center md:mb-12">
+            <h1 className="mb-3 text-3xl font-bold text-[#2f2f2d] md:text-5xl">{t('models_hero_title')}</h1>
+            <p className="text-base leading-relaxed text-[#77756f] md:text-lg">{t('models_hero_desc')}</p>
+          </header>
 
-          {visibleModels.length === 0 ? (
-            <p className="text-center text-[#77756f] py-16 md:py-20">{t('models_no_models')}</p>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
-              {visibleModels.map((model) => (
-                <article key={model.id} className="group glass rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-200 relative h-full flex flex-col">
-                  <div className="relative h-64 overflow-hidden bg-white">
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#2f2f2d]/55 to-transparent z-10" />
-                    <ImageWithFallback
-                      src={model.image}
-                      alt={model.imageAlts[0] ?? model.name}
-                      className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-200"
-                    />
+          <div className="grid items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {MODEL_CATEGORIES.map((category) => {
+              const content = category.translations[lang];
+              const modelCount = models.filter((model) => model.category === category.id).length;
+
+              return (
+                <article key={category.id} className="flex h-full flex-col overflow-hidden rounded-xl border border-[#b08a57]/20 bg-white shadow-lg">
+                  <div className="h-64 overflow-hidden bg-[#f8f7f3]">
+                    <ImageWithFallback src={category.image} alt={category.imageAlt[lang]} className="h-full w-full object-cover" />
                   </div>
-                  <div className="p-6 bg-white/85 backdrop-blur-sm flex flex-1 flex-col">
-                    <h2 className="text-2xl text-[#2f2f2d] mb-2 leading-tight min-h-[3.5rem]">{model.name}</h2>
-                    <p className="text-[#77756f] mb-5 leading-relaxed min-h-[4.5rem] line-clamp-3">{model.shortDescription}</p>
-                    <Button asChild className="mt-auto w-full gradient-secondary text-white hover:shadow-lg transition-all duration-200 group/btn">
+                  <div className="flex flex-1 flex-col p-6">
+                    <h2 className="mb-3 text-2xl font-semibold text-[#2f2f2d]">{content.name}</h2>
+                    <p className="mb-5 flex-1 leading-relaxed text-[#77756f]">{content.description}</p>
+                    <p className="mb-5 border-t border-[#b08a57]/20 pt-4 text-sm font-medium text-[#5f5c56]">
+                      {modelCount} {modelCount === 1 ? t('models_available_singular') : t('models_available_plural')}
+                    </p>
+                    <Button asChild className="w-full gradient-secondary text-white hover:shadow-lg">
                       <a
-                        href={getModelPath(model.slug, lang)}
+                        href={getModelCategoryPath(category.id, lang)}
                         onClick={(event) => {
                           event.preventDefault();
-                          onNavigate('model-detail', { model });
+                          onNavigate('model-category', { category: category.id });
                         }}
                       >
-                        {t('models_view_details')}
-                        <ArrowRight className="ml-2 group-hover/btn:translate-x-0.5 transition-transform" size={16} />
+                        {t('models_discover')}
+                        <ArrowRight className="ml-2" size={17} aria-hidden="true" />
                       </a>
                     </Button>
                   </div>
                 </article>
-              ))}
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
       </section>
 

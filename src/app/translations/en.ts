@@ -162,12 +162,17 @@ export const en = {
   models_filter_exhibition: 'Presentation trailers',
   models_filter_cooling: 'Refrigerated trailers',
   models_view_details: 'View Details',
+  models_discover: 'Discover models',
+  models_available_singular: 'available model',
+  models_available_plural: 'available models',
+  models_back_overview: 'Back to model overview',
+  models_breadcrumb_label: 'Model navigation',
   models_cta_title: 'Individual Solutions for Your Requirements',
   models_cta_desc: "We advise you personally and coordinate together which trailer suits your project.",
   models_cta_button: 'Request Now',
 
   // Model Detail Page
-  detail_back: 'Back to All Models',
+  detail_back: 'Back to category',
   detail_price_from: "Price",
   detail_technical_title: 'Technical Details',
   detail_specs_note: 'Dimensions and weights may vary depending on the individual equipment. The binding technical data will be provided when the quotation is prepared.',

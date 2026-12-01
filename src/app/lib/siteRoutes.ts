@@ -1,4 +1,5 @@
 import type { Lang } from '../context/LanguageContext';
+import { MODEL_CATEGORIES, type ModelCategory } from '../data/modelCatalog';
 
 export const PUBLIC_PAGE_PATHS: Record<string, string> = {
   home: '/',
@@ -37,4 +38,11 @@ export function getModelSlugFromPath(pathname: string) {
   const normalizedPath = stripLanguagePrefix(pathname).replace(/\/+$/, '');
   const match = normalizedPath.match(/^\/modelle\/([a-z0-9-]+)$/i);
   return match?.[1] ?? null;
+}
+
+export function getModelCategoryFromPath(pathname: string): ModelCategory | null {
+  const normalizedPath = stripLanguagePrefix(pathname).replace(/\/+$/, '');
+  const match = normalizedPath.match(/^\/modelle\/kategorie\/([a-z0-9-]+)$/i);
+  if (!match) return null;
+  return MODEL_CATEGORIES.find((category) => category.slug === match[1])?.id ?? null;
 }
