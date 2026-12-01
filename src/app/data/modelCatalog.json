@@ -3,16 +3,13 @@
     "id": 1,
     "slug": "verkaufsanhaenger",
     "category": "sales",
+    "configurable": true,
     "referenceModelName": "Verkaufsanhänger",
     "images": [
       "/images/models/verkaufsanhaenger/20240717_120015.jpg",
       "/images/models/verkaufsanhaenger/20240717_120058.jpg",
       "/images/models/verkaufsanhaenger/20240719_095754.jpg",
-      "/images/models/verkaufsanhaenger/20260528_140616.jpg",
-      "/images/models/verkaufsanhaenger/20260528_140700.jpg",
-      "/images/models/verkaufsanhaenger/20260528_140750.jpg",
-      "/images/models/verkaufsanhaenger/20260528_140928.jpg",
-      "/images/models/verkaufsanhaenger/20260528_141031.jpg"
+      "/images/models/verkaufsanhaenger/20260528_140616.jpg"
     ],
     "specs": [
       { "labelKey": "spec_laenge", "value": "3,6 m" },
@@ -31,7 +28,7 @@
         "price": "Netto ab 15.800 €",
         "baseEquipment": ["Ausstattung und Konfigurationsmöglichkeiten werden individuell abgestimmt."],
         "construction": ["Weitere technische Details werden persönlich geklärt."],
-        "imageAlts": ["ASEA Verkaufsanhänger in vollständiger Außenansicht", "ASEA Verkaufsanhänger aus seitlicher Perspektive", "Innenraum des ASEA Verkaufsanhängers", "Ausstattungsdetail des ASEA Verkaufsanhängers", "Weitere Außenansicht des ASEA Verkaufsanhängers", "Verkaufsöffnung des ASEA Verkaufsanhängers", "Detailansicht des ASEA Verkaufsanhängers", "ASEA Verkaufsanhänger in alternativer Perspektive"],
+        "imageAlts": ["ASEA Verkaufsanhänger in vollständiger Außenansicht", "ASEA Verkaufsanhänger aus seitlicher Perspektive", "Innenraum des ASEA Verkaufsanhängers", "Ausstattungsdetail des ASEA Verkaufsanhängers"],
         "seoTitle": "Verkaufsanhänger nach Maß | ASEA",
         "seoDescription": "Entdecken Sie den bewährten ASEA Verkaufsanhänger mit persönlicher Beratung und individuell abgestimmter Ausstattung."
       },
@@ -43,7 +40,7 @@
         "price": "Net from €15,800",
         "baseEquipment": ["Equipment and configuration options are agreed individually."],
         "construction": ["Further technical details are clarified personally."],
-        "imageAlts": ["ASEA sales trailer in a complete exterior view", "Side view of the ASEA sales trailer", "Interior of the ASEA sales trailer", "Equipment detail of the ASEA sales trailer", "Additional exterior view of the ASEA sales trailer", "Sales opening of the ASEA sales trailer", "Detail view of the ASEA sales trailer", "ASEA sales trailer from an alternative angle"],
+        "imageAlts": ["ASEA sales trailer in a complete exterior view", "Side view of the ASEA sales trailer", "Interior of the ASEA sales trailer", "Equipment detail of the ASEA sales trailer"],
         "seoTitle": "Custom sales trailer | ASEA",
         "seoDescription": "Discover the proven ASEA sales trailer with personal advice and individually coordinated equipment."
       },
@@ -55,7 +52,7 @@
         "price": "Netto od 15 800 €",
         "baseEquipment": ["Vybavenie a možnosti konfigurácie sa dohodnú individuálne."],
         "construction": ["Ďalšie technické podrobnosti sa dohodnú osobne."],
-        "imageAlts": ["Predajný príves ASEA v celkovom vonkajšom pohľade", "Bočný pohľad na predajný príves ASEA", "Interiér predajného prívesu ASEA", "Detail vybavenia predajného prívesu ASEA", "Ďalší vonkajší pohľad na predajný príves ASEA", "Predajný otvor prívesu ASEA", "Detailný pohľad na predajný príves ASEA", "Predajný príves ASEA z alternatívneho uhla"],
+        "imageAlts": ["Predajný príves ASEA v celkovom vonkajšom pohľade", "Bočný pohľad na predajný príves ASEA", "Interiér predajného prívesu ASEA", "Detail vybavenia predajného prívesu ASEA"],
         "seoTitle": "Predajný príves na mieru | ASEA",
         "seoDescription": "Objavte osvedčený predajný príves ASEA s osobným poradenstvom a individuálne dohodnutým vybavením."
       }
@@ -65,6 +62,7 @@
     "id": 2,
     "slug": "th-523t-01",
     "category": "sales",
+    "configurable": false,
     "referenceModelName": "Verkaufsanhänger",
     "images": ["/images/models/th-523t-01/01-main.webp", "/images/models/th-523t-01/02-open.webp", "/images/models/th-523t-01/03-rear.webp", "/images/models/th-523t-01/04-interior.webp"],
     "specs": [

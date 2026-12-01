@@ -157,7 +157,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
               >
                 {t('detail_enquire')}
               </Button>
-              {model.category === 'sales' && (
+              {model.configurable && (
                 <Button
                   size="lg"
                   onClick={() => onNavigate('configurator')}
@@ -249,7 +249,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
               >
                 {t('detail_contact_btn')}
               </Button>
-                {model.category === 'sales' && (
+                {model.configurable && (
                   <Button
                     size="lg"
                     onClick={() => onNavigate('configurator')}

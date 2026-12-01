@@ -48,6 +48,7 @@ export interface ModelCatalogEntry {
   id: number;
   slug: string;
   category: ModelCategory;
+  configurable?: boolean;
   referenceModelName: string;
   images: string[];
   specs: CatalogSpec[];
@@ -59,6 +60,7 @@ export interface PublicModel {
   adminId: number;
   slug: string;
   category: ModelCategory;
+  configurable: boolean;
   referenceModelName: string;
   name: string;
   description: string;
@@ -195,6 +197,7 @@ export function buildPublicModels(
         adminId: entry.id,
         slug: entry.slug,
         category: entry.category,
+        configurable: entry.configurable === true,
         referenceModelName: entry.referenceModelName,
         name: adminModel.name || localized.name,
         description: adminModel.description || localized.description,
