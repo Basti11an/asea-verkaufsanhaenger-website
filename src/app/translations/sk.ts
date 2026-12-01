@@ -144,7 +144,7 @@ export const sk = {
 
   // Models
   models_hero_title: 'Naše modely',
-  models_hero_desc: "Hlavným zameraním ASEA je predajný príves. Okrem toho ponúkame chladiaci príves a výstavný a prezentačný príves.",
+  models_hero_desc: "",
   models_no_models: 'Momentálne nie sú dostupné žiadne modely.',
   models_filter_label: 'Filtrovať modely podľa kategórie',
   models_filter_all: 'Všetky modely',

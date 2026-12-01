@@ -217,6 +217,17 @@ describe('central review system', () => {
     expect(read('src/app/components/pages/PrivacyPage.tsx')).toContain('<h1');
   });
 
+  it('links each homepage trailer card to its matching category and omits the removed models intro', () => {
+    const homePage = read('src/app/components/pages/HomePage.tsx');
+    const modelsPage = read('src/app/components/pages/ModelsPage.tsx');
+
+    expect(homePage).toContain("category: 'sales' as const");
+    expect(homePage).toContain("category: 'cooling' as const");
+    expect(homePage).toContain("category: 'exhibition' as const");
+    expect(homePage).toContain("onNavigate('model-category', { category })");
+    expect(modelsPage).not.toContain("t('models_hero_desc')");
+  });
+
   it('uses lazy async image defaults while keeping the homepage hero eager', () => {
     const imageWithFallback = read('src/app/components/figma/ImageWithFallback.tsx');
     const homePage = read('src/app/components/pages/HomePage.tsx');

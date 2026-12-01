@@ -19,8 +19,7 @@ export function ModelsPage({ onNavigate }: ModelsPageProps) {
       <section className="gradient-accent pt-10 pb-16 md:pt-14 md:pb-20">
         <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
           <header className="mx-auto mb-9 max-w-3xl text-center md:mb-12">
-            <h1 className="mb-3 text-3xl font-bold text-[#2f2f2d] md:text-5xl">{t('models_hero_title')}</h1>
-            <p className="text-base leading-relaxed text-[#77756f] md:text-lg">{t('models_hero_desc')}</p>
+            <h1 className="text-3xl font-bold text-[#2f2f2d] md:text-5xl">{t('models_hero_title')}</h1>
           </header>
 
           <div className="grid items-stretch gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-3">

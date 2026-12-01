@@ -191,21 +191,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-85.jpg',
                 nameKey: 'home_model1_name' as const,
                 descKey: 'home_model1_desc' as const,
+                category: 'sales' as const,
                 delay: 0,
               },
               {
                 src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-2-1.jpg',
                 nameKey: 'home_model2_name' as const,
                 descKey: 'home_model2_desc' as const,
+                category: 'cooling' as const,
                 delay: 0.1,
               },
               {
                 src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-4-2.jpg',
                 nameKey: 'home_model3_name' as const,
                 descKey: 'home_model3_desc' as const,
+                category: 'exhibition' as const,
                 delay: 0.2,
               },
-            ].map(({ src, nameKey, descKey, delay }) => (
+            ].map(({ src, nameKey, descKey, category, delay }) => (
               <motion.div
                 key={nameKey}
                 className="group glass rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 relative h-full flex flex-col"
@@ -228,7 +231,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <p className="text-sm md:text-base text-[#77756f] mb-4 line-clamp-3 min-h-[4.5rem]">{t(descKey)}</p>
                   <Button
                     variant="outline"
-                    onClick={() => onNavigate('models')}
+                    onClick={() => onNavigate('model-category', { category })}
                     className="group/btn border-[#b08a57]/50 text-[#2f2f2d] hover:bg-[#b08a57]/10 w-full sm:w-auto mt-auto"
                   >
                     {t('home_model_learn_more')}

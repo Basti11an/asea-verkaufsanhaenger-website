@@ -154,7 +154,7 @@ export const de = {
 
   // Models Page
   models_hero_title: 'Unsere Modelle',
-  models_hero_desc: "Bei ASEA steht der Verkaufsanhänger im Mittelpunkt. Zusätzlich bieten wir Kühlanhänger sowie Messe- und Präsentationsanhänger an.",
+  models_hero_desc: "",
   models_no_models: 'Derzeit sind keine Modelle verfügbar.',
   models_filter_label: 'Modelle nach Kategorie filtern',
   models_filter_all: 'Alle Modelle',

@@ -154,7 +154,7 @@ export const en = {
 
   // Models Page
   models_hero_title: 'Our Models',
-  models_hero_desc: "The sales trailer is the main focus at ASEA. We also offer refrigerated trailers and exhibition and presentation trailers.",
+  models_hero_desc: "",
   models_no_models: 'No models are currently available.',
   models_filter_label: 'Filter models by category',
   models_filter_all: 'All models',
