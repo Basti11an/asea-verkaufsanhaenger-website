@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDirectory = path.join(projectRoot, 'dist');
 const sourceHtml = await readFile(path.join(distDirectory, 'index.html'), 'utf8');
+const modelCatalog = JSON.parse(await readFile(path.join(projectRoot, 'src', 'app', 'data', 'modelCatalog.json'), 'utf8'));
 const siteOrigin = 'https://asea-anhaenger.com';
 const ogImage = `${siteOrigin}/images/asea-startseite-verkaufsanhaenger.jpg`;
 
@@ -91,9 +92,43 @@ function alternateLinks(page) {
   return links.join('\n    ');
 }
 
+function modelPath(slug, lang) {
+  const basePath = `/modelle/${slug}`;
+  return lang === 'de' ? basePath : `/${lang}${basePath}`;
+}
+
+function alternateModelLinks(model) {
+  const links = Object.keys(pages).map((lang) => `<link rel="alternate" hreflang="${languageCodes[lang]}" href="${siteOrigin}${modelPath(model.slug, lang)}" data-asea-hreflang="${languageCodes[lang]}" />`);
+  links.push(`<link rel="alternate" hreflang="x-default" href="${siteOrigin}${modelPath(model.slug, 'de')}" data-asea-hreflang="x-default" />`);
+  return links.join('\n    ');
+}
+
+function modelStructuredData(model, lang, canonicalUrl) {
+  const localized = model.translations[lang];
+  const organizationId = `${siteOrigin}/#organization`;
+  const websiteId = `${siteOrigin}/#website`;
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': websiteId, url: `${siteOrigin}/`, name: 'ASEA Verkaufsanhänger', publisher: { '@id': organizationId }, inLanguage: languageCodes[lang] },
+      { '@type': ['Organization', 'LocalBusiness'], '@id': organizationId, name: 'ASEA Verkaufsanhänger', url: `${siteOrigin}/`, logo: `${siteOrigin}/android-chrome-512x512.png` },
+      { '@type': 'WebPage', '@id': `${canonicalUrl}#webpage`, url: canonicalUrl, name: localized.seoTitle, description: localized.seoDescription, inLanguage: languageCodes[lang], isPartOf: { '@id': websiteId } },
+      { '@type': 'Product', '@id': `${canonicalUrl}#model`, name: localized.name, description: localized.description, image: model.images.map((image) => `${siteOrigin}${image}`), category: model.referenceModelName, brand: { '@type': 'Brand', name: 'ASEA' }, manufacturer: { '@id': organizationId } },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: navLabels[lang][0], item: `${siteOrigin}${localizedPath('home', lang)}` },
+        { '@type': 'ListItem', position: 2, name: pages[lang].models[2], item: `${siteOrigin}${localizedPath('models', lang)}` },
+        { '@type': 'ListItem', position: 3, name: localized.name, item: canonicalUrl },
+      ] },
+    ],
+  }).replaceAll('<', '\\u003c');
+}
+
 function staticContent(page, lang, heading, intro) {
   const links = navPages.map((navPage, index) => `<a href="${localizedPath(navPage, lang)}" style="color:#765a37;text-decoration:none">${escapeHtml(navLabels[lang][index])}</a>`).join('');
-  return `<!-- SEO_STATIC_START --><div id="root"><main data-seo-static style="min-height:100%;background:#f8f7f3;color:#2f2f2d;font-family:Arial,sans-serif"><header style="padding:24px;border-bottom:2px solid #b08a57"><a href="${localizedPath('home', lang)}" style="color:#161615;font-weight:700;letter-spacing:.14em;text-decoration:none">ASEA Verkaufsanhänger</a></header><section style="max-width:960px;margin:0 auto;padding:72px 24px"><h1 style="font-size:clamp(2rem,5vw,4rem);margin:0 0 24px">${escapeHtml(heading)}</h1><p style="max-width:760px;font-size:1.1rem;line-height:1.7">${escapeHtml(intro)}</p><nav aria-label="Hauptnavigation" style="display:flex;flex-wrap:wrap;gap:20px;margin-top:40px">${links}</nav></section></main></div><!-- SEO_STATIC_END -->`;
+  const modelLinks = page === 'models'
+    ? `<section aria-label="Modelle" style="display:grid;gap:12px;margin-top:40px">${modelCatalog.map((model) => `<a href="${modelPath(model.slug, lang)}">${escapeHtml(model.translations[lang].name)}</a>`).join('')}</section>`
+    : '';
+  return `<!-- SEO_STATIC_START --><div id="root"><main data-seo-static style="min-height:100%;background:#f8f7f3;color:#2f2f2d;font-family:Arial,sans-serif"><header style="padding:24px;border-bottom:2px solid #b08a57"><a href="${localizedPath('home', lang)}" style="color:#161615;font-weight:700;letter-spacing:.14em;text-decoration:none">ASEA Verkaufsanhänger</a></header><section style="max-width:960px;margin:0 auto;padding:72px 24px"><h1 style="font-size:clamp(2rem,5vw,4rem);margin:0 0 24px">${escapeHtml(heading)}</h1><p style="max-width:760px;font-size:1.1rem;line-height:1.7">${escapeHtml(intro)}</p><nav aria-label="Hauptnavigation" style="display:flex;flex-wrap:wrap;gap:20px;margin-top:40px">${links}</nav>${modelLinks}</section></main></div><!-- SEO_STATIC_END -->`;
 }
 
 function buildPage(page, lang) {
@@ -117,6 +152,30 @@ function buildPage(page, lang) {
   return html;
 }
 
+function buildModelPage(model, lang) {
+  const localized = model.translations[lang];
+  const canonicalUrl = `${siteOrigin}${modelPath(model.slug, lang)}`;
+  const shareImage = `${siteOrigin}${model.images[0]}`;
+  let html = sourceHtml;
+  html = replaceRequired(html, /<html lang="[^"]+">/, `<html lang="${languageCodes[lang]}">`, 'model html language');
+  html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(localized.seoTitle)}</title>`, 'model title');
+  html = replaceRequired(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s, `<meta name="description" content="${escapeHtml(localized.seoDescription)}" />`, 'model description');
+  html = replaceRequired(html, /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/, `<link rel="canonical" href="${canonicalUrl}" />`, 'model canonical');
+  html = html.replace(/\s*<link rel="alternate"[^>]+data-asea-hreflang="[^"]+"\s*\/>/g, '');
+  html = replaceRequired(html, /(<link rel="icon")/, `${alternateModelLinks(model)}\n    $1`, 'model favicon marker');
+  html = replaceRequired(html, /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(localized.seoTitle)}" />`, 'model Open Graph title');
+  html = replaceRequired(html, /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s, `<meta property="og:description" content="${escapeHtml(localized.seoDescription)}" />`, 'model Open Graph description');
+  html = replaceRequired(html, /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/, `<meta property="og:url" content="${canonicalUrl}" />`, 'model Open Graph URL');
+  html = replaceRequired(html, /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/>/, `<meta property="og:locale" content="${ogLocales[lang]}" />`, 'model Open Graph locale');
+  html = replaceRequired(html, /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/, `<meta property="og:image" content="${shareImage}" />`, 'model Open Graph image');
+  html = replaceRequired(html, /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(localized.seoTitle)}" />`, 'model Twitter title');
+  html = replaceRequired(html, /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/s, `<meta name="twitter:description" content="${escapeHtml(localized.seoDescription)}" />`, 'model Twitter description');
+  html = replaceRequired(html, /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${shareImage}" />`, 'model Twitter image');
+  html = replaceRequired(html, /<script type="application\/ld\+json" data-asea-schema="main">[\s\S]*?<\/script>/, `<script type="application/ld+json" data-asea-schema="main">${modelStructuredData(model, lang, canonicalUrl)}</script>`, 'model structured data');
+  html = replaceRequired(html, /<!-- SEO_STATIC_START -->[\s\S]*?<!-- SEO_STATIC_END -->/, staticContent('models', lang, localized.name, localized.description), 'model static content');
+  return html;
+}
+
 function buildPrivatePage(title, description, pathname) {
   let html = sourceHtml;
   html = replaceRequired(html, /<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`, 'private title');
@@ -133,6 +192,11 @@ for (const lang of Object.keys(pages)) {
   const directory = path.join(distDirectory, 'seo', lang);
   await mkdir(directory, { recursive: true });
   for (const page of Object.keys(pages[lang])) outputs.push(writeFile(path.join(directory, `${page}.html`), buildPage(page, lang), 'utf8'));
+}
+for (const lang of Object.keys(pages)) {
+  const modelDirectory = path.join(distDirectory, 'seo', lang, 'models');
+  await mkdir(modelDirectory, { recursive: true });
+  for (const model of modelCatalog) outputs.push(writeFile(path.join(modelDirectory, `${model.slug}.html`), buildModelPage(model, lang), 'utf8'));
 }
 await Promise.all(outputs);
 
@@ -151,6 +215,14 @@ for (const page of Object.keys(basePaths)) {
     const alternates = Object.keys(pages).map((alternateLang) => `    <xhtml:link rel="alternate" hreflang="${languageCodes[alternateLang]}" href="${siteOrigin}${localizedPath(page, alternateLang)}" />`).join('\n');
     const image = page === 'home' ? `\n    <image:image><image:loc>${ogImage}</image:loc><image:title>ASEA Verkaufsanhänger</image:title></image:image>` : '';
     sitemapRows.push(`  <url>\n    <loc>${canonicalUrl}</loc>\n    <lastmod>2026-11-12</lastmod>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}${localizedPath(page, 'de')}" />${image}\n  </url>`);
+  }
+}
+for (const model of modelCatalog) {
+  for (const lang of Object.keys(pages)) {
+    const canonicalUrl = `${siteOrigin}${modelPath(model.slug, lang)}`;
+    const localized = model.translations[lang];
+    const alternates = Object.keys(pages).map((alternateLang) => `    <xhtml:link rel="alternate" hreflang="${languageCodes[alternateLang]}" href="${siteOrigin}${modelPath(model.slug, alternateLang)}" />`).join('\n');
+    sitemapRows.push(`  <url>\n    <loc>${canonicalUrl}</loc>\n    <lastmod>2026-11-30</lastmod>\n${alternates}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteOrigin}${modelPath(model.slug, 'de')}" />\n    <image:image><image:loc>${siteOrigin}${model.images[0]}</image:loc><image:title>${escapeHtml(localized.name)}</image:title></image:image>\n  </url>`);
   }
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapRows.join('\n')}\n</urlset>\n`;

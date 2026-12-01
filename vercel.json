@@ -69,6 +69,7 @@
   ],
   "rewrites": [
     { "source": "/modelle", "destination": "/seo/de/models.html" },
+    { "source": "/modelle/:slug", "destination": "/seo/de/models/:slug.html" },
     { "source": "/ausstattung", "destination": "/seo/de/equipment.html" },
     { "source": "/ueber-uns", "destination": "/seo/de/about.html" },
     { "source": "/kontakt", "destination": "/seo/de/contact.html" },
@@ -78,6 +79,7 @@
     { "source": "/datenschutz", "destination": "/seo/de/privacy.html" },
     { "source": "/en", "destination": "/seo/en/home.html" },
     { "source": "/en/modelle", "destination": "/seo/en/models.html" },
+    { "source": "/en/modelle/:slug", "destination": "/seo/en/models/:slug.html" },
     { "source": "/en/ausstattung", "destination": "/seo/en/equipment.html" },
     { "source": "/en/ueber-uns", "destination": "/seo/en/about.html" },
     { "source": "/en/kontakt", "destination": "/seo/en/contact.html" },
@@ -87,6 +89,7 @@
     { "source": "/en/datenschutz", "destination": "/seo/en/privacy.html" },
     { "source": "/sk", "destination": "/seo/sk/home.html" },
     { "source": "/sk/modelle", "destination": "/seo/sk/models.html" },
+    { "source": "/sk/modelle/:slug", "destination": "/seo/sk/models/:slug.html" },
     { "source": "/sk/ausstattung", "destination": "/seo/sk/equipment.html" },
     { "source": "/sk/ueber-uns", "destination": "/seo/sk/about.html" },
     { "source": "/sk/kontakt", "destination": "/seo/sk/contact.html" },

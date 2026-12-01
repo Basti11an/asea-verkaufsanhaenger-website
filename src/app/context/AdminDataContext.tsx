@@ -26,6 +26,7 @@ import {
   updateCustomerInSupabase,
 } from '../lib/customersRepository';
 import type { ReminderStage } from '../lib/customerFollowup';
+import { MODEL_CATALOG } from '../data/modelCatalog';
 
 export type ReferenceStatus = 'approved' | 'pending' | 'rejected';
 export type { ContactRequest, Customer };
@@ -71,32 +72,13 @@ export interface AdminReference {
   createdAt?: string;
 }
 
-const INITIAL_MODELS: AdminModel[] = [
-  {
-    id: 1,
-    name: '',
-    description: '',
-    imageUrl:
-      'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-85.jpg',
-    active: true,
-  },
-  {
-    id: 2,
-    name: '',
-    description: '',
-    imageUrl:
-      'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-2-1.jpg',
-    active: true,
-  },
-  {
-    id: 3,
-    name: '',
-    description: '',
-    imageUrl:
-      'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-4-2.jpg',
-    active: true,
-  },
-];
+const INITIAL_MODELS: AdminModel[] = MODEL_CATALOG.map((model) => ({
+  id: model.id,
+  name: '',
+  description: '',
+  imageUrl: model.images[0],
+  active: true,
+}));
 
 const INITIAL_EQUIPMENT: AdminEquipment[] = [
   { id: 1, name: 'Kühlvitrine', beschreibung: 'Gekühlte Präsentationsvitrine', preis: 1200, kategorie: 'Kühlung', aktiv: true },

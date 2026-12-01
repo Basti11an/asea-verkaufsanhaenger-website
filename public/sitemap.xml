@@ -1,57 +1,465 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://asea-anhaenger.com/</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/asea-startseite-verkaufsanhaenger.jpg</image:loc><image:title>ASEA Verkaufsanhänger</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/asea-startseite-verkaufsanhaenger.jpg</image:loc><image:title>ASEA Verkaufsanhänger</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/asea-startseite-verkaufsanhaenger.jpg</image:loc><image:title>ASEA Verkaufsanhänger</image:title></image:image>
   </url>
   <url>
     <loc>https://asea-anhaenger.com/modelle</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/ausstattung</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ausstattung" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/ausstattung</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ausstattung" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/ausstattung</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ausstattung" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ausstattung" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/ueber-uns</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ueber-uns" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/ueber-uns</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ueber-uns" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/ueber-uns</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/ueber-uns" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/ueber-uns" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/kontakt</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/kontakt" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/kontakt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/kontakt" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/kontakt</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/kontakt" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/kontakt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/kontakt" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/kontakt</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/kontakt" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/kontakt" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/kontakt" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/bewertungen</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/bewertungen" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/bewertungen</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/bewertungen" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/bewertungen</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/bewertungen" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/bewertungen" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/konfigurator</loc>
     <lastmod>2026-11-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/konfigurator" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/konfigurator</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/konfigurator" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/konfigurator</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/konfigurator" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/konfigurator" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/impressum</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/impressum" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/impressum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/impressum" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/impressum</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/impressum" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/impressum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/impressum" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/impressum</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/impressum" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/impressum" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/impressum" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/impressum" />
   </url>
   <url>
     <loc>https://asea-anhaenger.com/datenschutz</loc>
-    <lastmod>2026-09-16</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/datenschutz" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/datenschutz</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/datenschutz" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/datenschutz</loc>
+    <lastmod>2026-11-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/datenschutz" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/datenschutz" />
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/verkaufsanhaenger</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/verkaufsanhaenger/20240717_120015.jpg</image:loc><image:title>Verkaufsanhänger</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/verkaufsanhaenger</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/verkaufsanhaenger/20240717_120015.jpg</image:loc><image:title>Sales trailer</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/verkaufsanhaenger</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/verkaufsanhaenger" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/verkaufsanhaenger" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/verkaufsanhaenger/20240717_120015.jpg</image:loc><image:title>Predajný príves</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/th-523t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/th-523t-01/01-main.webp</image:loc><image:title>TH 523T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/th-523t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/th-523t-01/01-main.webp</image:loc><image:title>TH 523T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/th-523t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/th-523t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/th-523t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/th-523t-01/01-main.webp</image:loc><image:title>TH 523T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/twsp-470t</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t/01-main.jpg</image:loc><image:title>TWSP 470T</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/twsp-470t</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t/01-main.jpg</image:loc><image:title>TWSP 470T</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/twsp-470t</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t/01-main.jpg</image:loc><image:title>TWSP 470T</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/twsp-470t-02</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t-02/01-main.jpg</image:loc><image:title>TWSP 470T.02</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/twsp-470t-02</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t-02/01-main.jpg</image:loc><image:title>TWSP 470T.02</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/twsp-470t-02</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-470t-02" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-470t-02" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-470t-02/01-main.jpg</image:loc><image:title>TWSP 470T.02</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/twsp-550t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-01/01-main.jpg</image:loc><image:title>TWSP 550T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/twsp-550t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-01/01-main.jpg</image:loc><image:title>TWSP 550T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/twsp-550t-01</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-01" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-01" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-01/01-main.jpg</image:loc><image:title>TWSP 550T.01</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/twsp-550t-03</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-03/01-main.jpg</image:loc><image:title>TWSP 550T.03</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/twsp-550t-03</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-03/01-main.jpg</image:loc><image:title>TWSP 550T.03</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/twsp-550t-03</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/twsp-550t-03" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/twsp-550t-03" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/twsp-550t-03/01-main.jpg</image:loc><image:title>TWSP 550T.03</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/tfi-250</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-250/01-main.jpg</image:loc><image:title>TFI 250</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/tfi-250</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-250/01-main.jpg</image:loc><image:title>TFI 250</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/tfi-250</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-250" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-250" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-250/01-main.jpg</image:loc><image:title>TFI 250</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/tfi-300</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-300/01-main.jpg</image:loc><image:title>TFI 300</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/tfi-300</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-300/01-main.jpg</image:loc><image:title>TFI 300</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/tfi-300</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-300" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-300" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-300/01-main.jpg</image:loc><image:title>TFI 300</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/modelle/tfi-330</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-330/01-main.jpg</image:loc><image:title>TFI 330</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/en/modelle/tfi-330</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-330/01-main.jpg</image:loc><image:title>TFI 330</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://asea-anhaenger.com/sk/modelle/tfi-330</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://asea-anhaenger.com/en/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://asea-anhaenger.com/sk/modelle/tfi-330" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://asea-anhaenger.com/modelle/tfi-330" />
+    <image:image><image:loc>https://asea-anhaenger.com/images/models/tfi-330/01-main.jpg</image:loc><image:title>TFI 330</image:title></image:image>
   </url>
 </urlset>

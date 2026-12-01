@@ -7,31 +7,36 @@ import { Switch } from '../ui/switch';
 import { Save, ImageIcon, Eye, EyeOff } from 'lucide-react';
 import { useAdminData, AdminModel } from '../../context/AdminDataContext';
 import { ImageUploadField } from '../ImageUploadField';
-import { useLanguage } from '../../context/LanguageContext';
-import { STATIC_DETAILS } from '../pages/ModelsPage';
+import { useLanguage, type TranslationKey } from '../../context/LanguageContext';
+import { getCatalogEntry } from '../../data/modelCatalog';
 
 export function ModelleTab() {
   const { models, setModels } = useAdminData();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
 
   // Local per-card draft state — changes only propagate to context (and public site) on save
   const [drafts, setDrafts] = useState<Record<number, Partial<AdminModel>>>({});
 
   const getDraft = (model: AdminModel): AdminModel => {
-    const details = STATIC_DETAILS[model.id];
+    const details = getCatalogEntry(model.id);
+    if (!details) return model;
+    const localized = details.translations[lang];
     return {
       ...model,
-      name: model.name || t(details.nameKey),
-      description: model.description || t(details.descriptionKey),
-      shortDescription: model.shortDescription ?? t(details.shortDescriptionKey),
+      name: model.name || localized.name,
+      description: model.description || localized.description,
+      shortDescription: model.shortDescription ?? localized.shortDescription,
       images: model.images?.length ? model.images : details.images,
-      features: model.features?.length ? model.features : details.featureKeys.map((key) => t(key)),
+      features: model.features?.length ? model.features : localized.features,
       specs: model.specs?.length
         ? model.specs
-        : details.specs.map((spec) => ({ label: t(spec.labelKey), value: spec.value })),
-      price: model.price ?? t(details.priceKey),
-      baseEquipment: model.baseEquipment?.length ? model.baseEquipment : details.baseEquipmentKeys.map((key) => t(key)),
-      construction: model.construction?.length ? model.construction : details.constructionKeys.map((key) => t(key)),
+        : details.specs.map((spec) => ({
+            label: t(spec.labelKey as TranslationKey),
+            value: spec.localizedValue?.[lang] ?? spec.value ?? '',
+          })),
+      price: model.price ?? localized.price,
+      baseEquipment: model.baseEquipment?.length ? model.baseEquipment : localized.baseEquipment,
+      construction: model.construction?.length ? model.construction : localized.construction,
       ...(drafts[model.id] ?? {}),
     };
   };

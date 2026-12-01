@@ -148,8 +148,9 @@ describe('central review system', () => {
     expect(app).toContain("upsertCanonical(canonicalUrl)");
     expect(app).toContain("upsertMetaByProperty('og:url', canonicalUrl)");
     expect(app).toContain("getSeoForPage(page: string, lang: Lang, navData?: any)");
-    expect(app).toContain("title: 'Kühlanhänger | ASEA'");
-    expect(app).toContain("title: 'Messe- & Präsentationsanhänger | ASEA'");
+    expect(app).toContain('title: navData.model.seoTitle');
+    expect(app).toContain('path: getModelPath(navData.model.slug, lang)');
+    expect(app).toContain("'@type': 'Product'");
     expect(app).toContain("function upsertJsonLd");
     expect(app).toContain("'@type': ['Organization', 'LocalBusiness']");
     expect(app).toContain("'@type': 'WebSite'");
@@ -231,7 +232,7 @@ describe('central review system', () => {
     expect(robots).toContain('Sitemap: https://asea-anhaenger.com/sitemap.xml');
     expect(robots).toContain('Disallow: /admin');
     expect(robots).toContain('Disallow: /bewertung');
-    expect(sitemap).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(sitemap).toContain('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/modelle</loc>');
     expect(sitemap).toContain('<loc>https://asea-anhaenger.com/ausstattung</loc>');

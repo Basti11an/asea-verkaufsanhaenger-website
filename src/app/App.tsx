@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { Analytics as VercelAnalytics, type BeforeSendEvent } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import { AdminDataProvider } from './context/AdminDataContext';
+import { AdminDataProvider, useAdminData } from './context/AdminDataContext';
 import { LanguageProvider, useLanguage, type Lang } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { AdminHeader } from './components/AdminHeader';
@@ -24,7 +24,8 @@ import { PrivacyConsentBanner } from './components/PrivacyConsentBanner';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { hasStatisticsConsent } from './lib/privacyConsent';
 import { getAdminAccess, type AdminAccessStatus } from './lib/adminAuth';
-import { getLanguageFromPath, getLocalizedPath, stripLanguagePrefix } from './lib/siteRoutes';
+import { getLanguageFromPath, getLocalizedPath, getModelSlugFromPath, stripLanguagePrefix } from './lib/siteRoutes';
+import { buildPublicModels, getModelPath } from './data/modelCatalog';
 
 const ConfiguratorPage = lazy(() =>
   import('./components/pages/ConfiguratorPage').then((module) => ({
@@ -250,6 +251,7 @@ const PATH_PAGES: Record<string, string> = {
 function getPageFromLocation() {
   if (typeof window === 'undefined') return 'home';
 
+  if (getModelSlugFromPath(window.location.pathname)) return 'model-detail';
   const normalizedPath = stripLanguagePrefix(window.location.pathname).replace(/\/+$/, '') || '/';
   return PATH_PAGES[normalizedPath] ?? 'notFound';
 }
@@ -317,13 +319,15 @@ function upsertCanonical(href: string) {
   link.href = href;
 }
 
-function updateLanguageAlternates(page: string, enabled: boolean) {
+function updateLanguageAlternates(page: string, enabled: boolean, navData?: any) {
   document.head.querySelectorAll('link[data-asea-hreflang]').forEach((link) => link.remove());
   if (!enabled) return;
 
   const alternates: Array<[string, Lang]> = [['de-AT', 'de'], ['en', 'en'], ['sk', 'sk']];
   for (const [hreflang, lang] of alternates) {
-    const path = getLocalizedPath(page, lang);
+    const path = page === 'model-detail' && navData?.model?.slug
+      ? getModelPath(navData.model.slug, lang)
+      : getLocalizedPath(page, lang);
     if (!path) continue;
 
     const link = document.createElement('link');
@@ -334,7 +338,9 @@ function updateLanguageAlternates(page: string, enabled: boolean) {
     document.head.appendChild(link);
   }
 
-  const fallbackPath = getLocalizedPath(page, 'de');
+  const fallbackPath = page === 'model-detail' && navData?.model?.slug
+    ? getModelPath(navData.model.slug, 'de')
+    : getLocalizedPath(page, 'de');
   if (fallbackPath) {
     const fallback = document.createElement('link');
     fallback.rel = 'alternate';
@@ -359,29 +365,11 @@ function upsertJsonLd(id: string, data: unknown) {
 }
 
 function getSeoForPage(page: string, lang: Lang, navData?: any): SeoConfig {
-  if (lang === 'de' && page === 'model-detail' && navData?.model?.name) {
-    const modelName = String(navData.model.name).toLowerCase();
-
-    if (modelName.includes('kühl') || modelName.includes('kuehl')) {
-      return {
-        title: 'Kühlanhänger | ASEA',
-        description: 'Kühlanhänger von ASEA als feste Ausführung für gekühlte Waren. Persönliche Beratung und direkter Kontakt.',
-        path: '/modelle',
-      };
-    }
-
-    if (modelName.includes('messe') || modelName.includes('präsentation') || modelName.includes('praesentation')) {
-      return {
-        title: 'Messe- & Präsentationsanhänger | ASEA',
-        description: 'Messe- und Präsentationsanhänger von ASEA für Veranstaltungen, Promotion und professionelle mobile Auftritte.',
-        path: '/modelle',
-      };
-    }
-
+  if (page === 'model-detail' && navData?.model?.slug) {
     return {
-      title: 'Verkaufsanhänger nach Maß | ASEA',
-      description: 'Verkaufsanhänger von ASEA werden gemeinsam mit Ihnen auf den geplanten Einsatz abgestimmt.',
-      path: '/modelle',
+      title: navData.model.seoTitle,
+      description: navData.model.seoDescription,
+      path: getModelPath(navData.model.slug, lang),
     };
   }
 
@@ -461,6 +449,19 @@ function buildStructuredData(page: string, seo: SeoConfig, canonicalUrl: string,
     about: { '@id': organizationId },
   });
 
+  if (page === 'model-detail' && navData?.model) {
+    graph.push({
+      '@type': 'Product',
+      '@id': `${canonicalUrl}#model`,
+      name: navData.model.name,
+      description: navData.model.description,
+      image: navData.model.images.map((image: string) => image.startsWith('http') ? image : `${SITE_ORIGIN}${image}`),
+      category: navData.model.referenceModelName,
+      brand: { '@type': 'Brand', name: 'ASEA' },
+      manufacturer: { '@id': organizationId },
+    });
+  }
+
   if (!seo.robots?.includes('noindex')) {
     const itemListElement = [
       {
@@ -501,21 +502,22 @@ function applySeoForPage(page: string, lang: Lang, navData?: any) {
   upsertMetaByName('description', seo.description);
   upsertMetaByName('robots', robots);
   upsertCanonical(canonicalUrl);
-  updateLanguageAlternates(page, !robots.includes('noindex') && Boolean(getLocalizedPath(page, lang)));
+  updateLanguageAlternates(page, !robots.includes('noindex') && Boolean(seo.path), navData);
   upsertMetaByProperty('og:title', seo.title);
   upsertMetaByProperty('og:description', seo.description);
   upsertMetaByProperty('og:url', canonicalUrl);
   upsertMetaByProperty('og:type', 'website');
   upsertMetaByProperty('og:site_name', 'ASEA Verkaufsanhänger');
   upsertMetaByProperty('og:locale', lang === 'de' ? 'de_AT' : lang === 'en' ? 'en_GB' : 'sk_SK');
-  upsertMetaByProperty('og:image', DEFAULT_OG_IMAGE);
-  upsertMetaByProperty('og:image:width', '3361');
-  upsertMetaByProperty('og:image:height', '1911');
-  upsertMetaByProperty('og:image:alt', 'ASEA Verkaufsanhänger vor dem Firmenstandort in Waldburg');
+  const shareImage = page === 'model-detail' && navData?.model?.image
+    ? navData.model.image.startsWith('http') ? navData.model.image : `${SITE_ORIGIN}${navData.model.image}`
+    : DEFAULT_OG_IMAGE;
+  upsertMetaByProperty('og:image', shareImage);
+  upsertMetaByProperty('og:image:alt', page === 'model-detail' ? navData.model.name : 'ASEA Verkaufsanhänger vor dem Firmenstandort in Waldburg');
   upsertMetaByName('twitter:card', 'summary_large_image');
   upsertMetaByName('twitter:title', seo.title);
   upsertMetaByName('twitter:description', seo.description);
-  upsertMetaByName('twitter:image', DEFAULT_OG_IMAGE);
+  upsertMetaByName('twitter:image', shareImage);
   upsertJsonLd('main', buildStructuredData(page, seo, canonicalUrl, lang, navData));
 }
 
@@ -566,7 +568,8 @@ function scrollPageToTop() {
 }
 
 function AppInner() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
+  const { models: adminModels } = useAdminData();
   const [currentPage, setCurrentPage] = useState<string>(getPageFromLocation);
   const [navData, setNavData] = useState<any>(null);
   const [adminAccessStatus, setAdminAccessStatus] = useState<AdminAccessStatus>('guest');
@@ -575,13 +578,22 @@ function AppInner() {
   const [navigationTick, setNavigationTick] = useState(0);
   const [privacySettingsOpen, setPrivacySettingsOpen] = useState(false);
   const [statisticsAllowed, setStatisticsAllowed] = useState(hasStatisticsConsent);
+  const publicModels = buildPublicModels(adminModels, lang, t);
+  const activeModelSlug = currentPage === 'model-detail'
+    ? navData?.model?.slug ?? getModelSlugFromPath(window.location.pathname)
+    : null;
+  const activeModel = activeModelSlug
+    ? publicModels.find((model) => model.slug === activeModelSlug)
+    : null;
+  const effectiveNavData = activeModel ? { ...(navData ?? {}), model: activeModel } : navData;
 
   const handleNavigate = (page: string, data?: any) => {
     setNavData(data ?? null);
     setNavigationTick((tick) => tick + 1);
 
-    const targetPage = page === 'model-detail' ? 'models' : page;
-    const path = getLocalizedPath(targetPage, lang) ?? PAGE_PATHS[targetPage];
+    const path = page === 'model-detail' && data?.model?.slug
+      ? getModelPath(data.model.slug, lang)
+      : getLocalizedPath(page, lang) ?? PAGE_PATHS[page];
 
     if (path && canUseCleanBrowserUrls() && window.location.pathname !== path) {
       try {
@@ -658,15 +670,17 @@ function AppInner() {
   }, [setLang]);
 
   useEffect(() => {
-    const localizedPath = getLocalizedPath(currentPage === 'model-detail' ? 'models' : currentPage, lang);
+    const localizedPath = currentPage === 'model-detail' && activeModelSlug
+      ? getModelPath(activeModelSlug, lang)
+      : getLocalizedPath(currentPage, lang);
     if (!localizedPath || !canUseCleanBrowserUrls() || window.location.pathname === localizedPath) return;
 
     window.history.replaceState({}, '', `${localizedPath}${window.location.search}${window.location.hash}`);
-  }, [currentPage, lang]);
+  }, [activeModelSlug, currentPage, lang]);
 
   useEffect(() => {
-    applySeoForPage(currentPage, lang, navData);
-  }, [currentPage, lang, navData]);
+    applySeoForPage(currentPage, lang, effectiveNavData);
+  }, [currentPage, effectiveNavData, lang]);
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) {
@@ -718,8 +732,8 @@ function AppInner() {
       case 'models':
         return <ModelsPage onNavigate={handleNavigate} />;
       case 'model-detail':
-        return navData?.model
-          ? <ModelDetailPage model={navData.model} onNavigate={handleNavigate} />
+        return effectiveNavData?.model
+          ? <ModelDetailPage model={effectiveNavData.model} onNavigate={handleNavigate} />
           : <ModelsPage onNavigate={handleNavigate} />;
       case 'equipment':
         return <EquipmentPage onNavigate={handleNavigate} />;

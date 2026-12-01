@@ -6,25 +6,10 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAdminData } from '../../context/AdminDataContext';
 import { ReferenceCard } from '../references/ReferenceCard';
 import { getApprovedReferencesForModel } from '../../lib/referenceUtils';
-
-interface Model {
-  id: string;
-  name: string;
-  category: string;
-  referenceModelName?: string;
-  image: string;
-  images?: string[];
-  description: string;
-  shortDescription: string;
-  features: string[];
-  specs: { label: string; value: string }[];
-  price: string;
-  baseEquipment: string[];
-  construction: string[];
-}
+import type { PublicModel } from '../../data/modelCatalog';
 
 interface ModelDetailPageProps {
-  model: Model;
+  model: PublicModel;
   onNavigate: (page: string, data?: any) => void;
 }
 
@@ -33,7 +18,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
   const { t } = useLanguage();
   const { references } = useAdminData();
 
-  const images = model.images || [model.image, model.image, model.image, model.image];
+  const images = model.images.length ? model.images : [model.image];
   const modelReferences = getApprovedReferencesForModel(references, model.referenceModelName ?? model.name, 2);
 
   return (
@@ -59,7 +44,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
               <div className="relative aspect-[4/3] bg-[#f8f7f3]">
                 <ImageWithFallback
                   src={images[selectedImageIndex]}
-                  alt={`${model.name} - ${selectedImageIndex + 1}`}
+                  alt={model.imageAlts[selectedImageIndex] ?? `${model.name} - ${selectedImageIndex + 1}`}
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -79,7 +64,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
                   <div className="aspect-[4/3] bg-[#f8f7f3]">
                     <ImageWithFallback
                       src={img}
-                      alt={`${model.name} - ${index + 1}`}
+                      alt={model.imageAlts[index] ?? `${model.name} - ${index + 1}`}
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -93,10 +78,12 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
             <div className="mb-8">
               <h1 className="text-4xl lg:text-5xl text-[#2f2f2d] mb-3 font-bold">{model.name}</h1>
               <p className="text-xl text-[#77756f] mb-6">{model.shortDescription}</p>
-              <div className="gradient-primary inline-block px-8 py-4 rounded-2xl shadow-xl border border-[#b08a57]/30">
-                <div className="text-sm font-semibold text-[#77756f] mb-1 uppercase tracking-wider">{t('detail_price_from')}</div>
-                <div className="text-3xl text-[#2f2f2d] font-bold">{model.price}</div>
-              </div>
+              {model.price && (
+                <div className="gradient-primary inline-block px-8 py-4 rounded-2xl shadow-xl border border-[#b08a57]/30">
+                  <div className="text-sm font-semibold text-[#77756f] mb-1 uppercase tracking-wider">{t('detail_price_from')}</div>
+                  <div className="text-3xl text-[#2f2f2d] font-bold">{model.price}</div>
+                </div>
+              )}
             </div>
 
             {/* Technical Details */}
@@ -113,6 +100,7 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
                   </div>
                 ))}
               </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#77756f]">{t('detail_specs_note')}</p>
             </div>
 
             {model.features.length > 0 && (
@@ -161,8 +149,9 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
         </div>
 
         {/* Base Equipment & Construction */}
+        {(model.baseEquipment.length > 0 || model.construction.length > 0) && (
         <div className="grid lg:grid-cols-2 gap-8">
-          <div>
+          {model.baseEquipment.length > 0 && <div>
             <div className="glass rounded-3xl p-8 border border-[#b08a57]/20 h-full">
               <h3 className="text-2xl text-[#2f2f2d] font-bold mb-6">{t('detail_base_equip_title')}</h3>
               <div className="space-y-3">
@@ -177,9 +166,9 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
                 ))}
               </div>
             </div>
-          </div>
+          </div>}
 
-          <div>
+          {model.construction.length > 0 && <div>
             <div className="glass rounded-3xl p-8 border border-[#b08a57]/20 h-full">
               <h3 className="text-2xl text-[#2f2f2d] font-bold mb-6">{t('detail_construction_title')}</h3>
               <div className="space-y-3">
@@ -194,8 +183,9 @@ export function ModelDetailPage({ model, onNavigate }: ModelDetailPageProps) {
                 ))}
               </div>
             </div>
-          </div>
+          </div>}
         </div>
+        )}
 
         {modelReferences.length > 0 && (
           <section className="mt-12 md:mt-16">

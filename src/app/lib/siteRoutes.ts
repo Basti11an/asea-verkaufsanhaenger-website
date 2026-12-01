@@ -32,3 +32,9 @@ export function getLocalizedPath(page: string, lang: Lang) {
   if (lang === 'de') return basePath;
   return basePath === '/' ? `/${lang}` : `/${lang}${basePath}`;
 }
+
+export function getModelSlugFromPath(pathname: string) {
+  const normalizedPath = stripLanguagePrefix(pathname).replace(/\/+$/, '');
+  const match = normalizedPath.match(/^\/modelle\/([a-z0-9-]+)$/i);
+  return match?.[1] ?? null;
+}
