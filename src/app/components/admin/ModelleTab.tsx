@@ -11,11 +11,12 @@ import { useLanguage, type TranslationKey } from '../../context/LanguageContext'
 import { getCatalogEntry } from '../../data/modelCatalog';
 
 export function ModelleTab() {
-  const { models, setModels } = useAdminData();
+  const { models, saveModel } = useAdminData();
   const { lang, t } = useLanguage();
 
   // Local per-card draft state — changes only propagate to context (and public site) on save
   const [drafts, setDrafts] = useState<Record<number, Partial<AdminModel>>>({});
+  const [savingModelId, setSavingModelId] = useState<number | null>(null);
 
   const getDraft = (model: AdminModel): AdminModel => {
     const details = getCatalogEntry(model.id);
@@ -48,13 +49,29 @@ export function ModelleTab() {
     }));
   };
 
-  const handleSave = (id: number) => {
+  const handleSave = async (id: number) => {
     const draft = drafts[id];
-    if (draft && Object.keys(draft).length > 0) {
-      setModels((prev) => prev.map((m) => (m.id === id ? { ...m, ...draft } : m)));
-      setDrafts((prev) => { const n = { ...prev }; delete n[id]; return n; });
+    const model = models.find((item) => item.id === id);
+    if (!draft || Object.keys(draft).length === 0 || !model) {
+      toast.success('Bereits gespeichert', { duration: 1800 });
+      return;
     }
-    toast.success('Gespeichert ✓ — Änderungen sind jetzt live', { duration: 2500 });
+
+    setSavingModelId(id);
+    try {
+      await saveModel({ ...model, ...draft });
+      setDrafts((prev) => {
+        const next = { ...prev };
+        delete next[id];
+        return next;
+      });
+      toast.success('Gespeichert - Änderungen sind jetzt öffentlich sichtbar', { duration: 2500 });
+    } catch (error) {
+      console.error('Modell konnte nicht gespeichert werden.', error);
+      toast.error('Speichern fehlgeschlagen. Bitte erneut versuchen.');
+    } finally {
+      setSavingModelId(null);
+    }
   };
 
   const hasDraft = (id: number) => !!drafts[id] && Object.keys(drafts[id]).length > 0;
@@ -255,7 +272,8 @@ export function ModelleTab() {
                 </div>
 
                 <Button
-                  onClick={() => handleSave(model.id)}
+                  onClick={() => void handleSave(model.id)}
+                  disabled={savingModelId === model.id}
                   size="sm"
                   className={`mt-auto h-8 w-full text-xs transition-all duration-200 ${
                     isDirty
@@ -264,7 +282,7 @@ export function ModelleTab() {
                   }`}
                 >
                   <Save size={13} className="mr-1.5" />
-                  {isDirty ? 'Änderungen speichern *' : 'Gespeichert'}
+                  {savingModelId === model.id ? 'Wird gespeichert ...' : isDirty ? 'Änderungen speichern *' : 'Gespeichert'}
                 </Button>
               </div>
             </div>

@@ -228,6 +228,22 @@ describe('central review system', () => {
     expect(modelsPage).not.toContain("t('models_hero_desc')");
   });
 
+  it('persists admin model changes in Supabase and exposes them through the shared public model state', () => {
+    const context = read('src/app/context/AdminDataContext.tsx');
+    const adminModels = read('src/app/components/admin/ModelleTab.tsx');
+    const repository = read('src/app/lib/modelsRepository.ts');
+    const schema = read('supabase/models.sql');
+
+    expect(context).toContain('fetchModelOverridesFromSupabase');
+    expect(context).toContain('saveModelOverrideInSupabase');
+    expect(adminModels).toContain('await saveModel({ ...model, ...draft })');
+    expect(repository).toContain(".from('model_overrides')");
+    expect(repository).toContain(".upsert(toModelOverridePayload(model), { onConflict: 'model_id' })");
+    expect(schema).toContain('alter table public.model_overrides enable row level security');
+    expect(schema).toContain('to anon, authenticated');
+    expect(schema).toContain('with check ((select public.is_admin()))');
+  });
+
   it('uses lazy async image defaults while keeping the homepage hero eager', () => {
     const imageWithFallback = read('src/app/components/figma/ImageWithFallback.tsx');
     const homePage = read('src/app/components/pages/HomePage.tsx');

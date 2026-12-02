@@ -27,6 +27,7 @@ import {
 } from '../lib/customersRepository';
 import type { ReminderStage } from '../lib/customerFollowup';
 import { MODEL_CATALOG } from '../data/modelCatalog';
+import { fetchModelOverridesFromSupabase, saveModelOverrideInSupabase } from '../lib/modelsRepository';
 
 export type ReferenceStatus = 'approved' | 'pending' | 'rejected';
 export type { ContactRequest, Customer };
@@ -96,6 +97,7 @@ const INITIAL_REFERENCES: AdminReference[] = [];
 interface AdminDataContextType {
   models: AdminModel[];
   setModels: React.Dispatch<React.SetStateAction<AdminModel[]>>;
+  saveModel: (model: AdminModel) => Promise<AdminModel>;
   equipment: AdminEquipment[];
   setEquipment: React.Dispatch<React.SetStateAction<AdminEquipment[]>>;
   references: AdminReference[];
@@ -148,6 +150,18 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [customersLoading, setCustomersLoading] = useState(false);
   const [customersError, setCustomersError] = useState<string | null>(null);
+
+  const reloadModels = useCallback(async () => {
+    if (!isSupabaseConfigured) return;
+
+    try {
+      const overrides = await fetchModelOverridesFromSupabase();
+      const overridesById = new Map(overrides.map((model) => [model.id, model]));
+      setModels(INITIAL_MODELS.map((model) => ({ ...model, ...(overridesById.get(model.id) ?? {}) })));
+    } catch (error) {
+      console.warn('Gespeicherte Modelländerungen konnten nicht geladen werden.', error);
+    }
+  }, []);
 
   const reloadReferences = useCallback(async () => {
     if (!isSupabaseConfigured) return;
@@ -204,6 +218,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    void reloadModels();
     void reloadReferences();
 
     if (!isSupabaseConfigured || !supabase) return;
@@ -211,13 +226,25 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange(() => {
+      void reloadModels();
       void reloadReferences();
       void reloadContactRequests();
       void reloadCustomers();
     });
 
     return () => subscription.unsubscribe();
-  }, [reloadReferences, reloadContactRequests, reloadCustomers]);
+  }, [reloadModels, reloadReferences, reloadContactRequests, reloadCustomers]);
+
+  const saveModel = async (model: AdminModel) => {
+    if (isSupabaseConfigured) {
+      const savedModel = await saveModelOverrideInSupabase(model);
+      setModels((prev) => prev.map((item) => (item.id === savedModel.id ? savedModel : item)));
+      return savedModel;
+    }
+
+    setModels((prev) => prev.map((item) => (item.id === model.id ? model : item)));
+    return model;
+  };
 
   const createReference = async (reference: Omit<AdminReference, 'id'>) => {
     if (isSupabaseConfigured) {
@@ -323,6 +350,7 @@ export function AdminDataProvider({ children }: { children: React.ReactNode }) {
       value={{
         models,
         setModels,
+        saveModel,
         equipment,
         setEquipment,
         references,
