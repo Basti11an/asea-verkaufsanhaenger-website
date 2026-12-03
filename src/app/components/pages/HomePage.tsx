@@ -8,6 +8,7 @@ import { getHomepagePreviewReferences, getLatestApprovedReferences } from '../..
 import { getRevealAnimate, getRevealInitial, useTouchFriendlyMotion } from '../../lib/useTouchFriendlyMotion';
 import { AseaWordmark } from '../AseaWordmark';
 import { ReviewCard } from '../reviews/ReviewCard';
+import { MODEL_CATEGORIES, type ModelCategory } from '../../data/modelCatalog';
 
 interface HomePageProps {
   onNavigate: (page: string, data?: any) => void;
@@ -15,7 +16,7 @@ interface HomePageProps {
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const { references } = useAdminData();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const touchFriendlyMotion = useTouchFriendlyMotion();
   const visibleRefs = getLatestApprovedReferences(references, 8);
   const mobilePreviewRefs = getHomepagePreviewReferences(references, 1);
@@ -186,49 +187,35 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="py-16 md:py-20 bg-white relative overflow-hidden">
         <div className="container mx-auto px-6 md:px-8 lg:px-12 xl:px-24">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {[
-              {
-                src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-85.jpg',
-                nameKey: 'home_model1_name' as const,
-                descKey: 'home_model1_desc' as const,
-                category: 'sales' as const,
-                delay: 0,
-              },
-              {
-                src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-2-1.jpg',
-                nameKey: 'home_model2_name' as const,
-                descKey: 'home_model2_desc' as const,
-                category: 'cooling' as const,
-                delay: 0.1,
-              },
-              {
-                src: 'https://www.verkaufsanhaenger-asea.at/wp/wp-content/uploads/Verkaufsanhaenger-Asea-aus-Waldburg-in-Oberoesterreich-4-2.jpg',
-                nameKey: 'home_model3_name' as const,
-                descKey: 'home_model3_desc' as const,
-                category: 'exhibition' as const,
-                delay: 0.2,
-              },
-            ].map(({ src, nameKey, descKey, category, delay }) => (
+            {(['sales', 'cooling', 'exhibition'] as ModelCategory[]).map((category, index) => {
+              const entry = MODEL_CATEGORIES.find((item) => item.id === category)!;
+              const src = category === 'sales'
+                ? '/images/models/th-523t-01/homepage-preview.webp'
+                : entry.image;
+              const alt = category === 'sales'
+                ? entry.translations[lang].name + ' TH 523T.01'
+                : entry.imageAlt[lang];
+              return (
               <motion.div
-                key={nameKey}
+                key={category}
                 className="group glass rounded-xl overflow-hidden hover:shadow-xl transition-all duration-500 relative h-full flex flex-col"
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: delay * 0.7 }}
+                transition={{ duration: 0.45, delay: index * 0.07 }}
                 whileHover={touchFriendlyMotion ? undefined : { y: -2 }}
               >
                 <div className="relative h-56 md:h-64 overflow-hidden">
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2f2f2d]/40 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   <ImageWithFallback
                     src={src}
-                    alt={t(nameKey)}
+                    alt={alt}
                     className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
                   />
                 </div>
                 <div className="p-5 md:p-6 bg-white/80 backdrop-blur-sm flex flex-1 flex-col">
-                  <h3 className="text-lg md:text-xl text-[#2f2f2d] mb-2 leading-tight min-h-[3.25rem]">{t(nameKey)}</h3>
-                  <p className="text-sm md:text-base text-[#77756f] mb-4 line-clamp-3 min-h-[4.5rem]">{t(descKey)}</p>
+                  <h3 className="text-lg md:text-xl text-[#2f2f2d] mb-2 leading-tight min-h-[3.25rem]">{entry.translations[lang].name}</h3>
+                  <p className="text-sm md:text-base text-[#77756f] mb-4 line-clamp-3 min-h-[4.5rem]">{entry.translations[lang].description}</p>
                   <Button
                     variant="outline"
                     onClick={() => onNavigate('model-category', { category })}
@@ -239,7 +226,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </Button>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
 
         </div>

@@ -221,9 +221,10 @@ describe('central review system', () => {
     const homePage = read('src/app/components/pages/HomePage.tsx');
     const modelsPage = read('src/app/components/pages/ModelsPage.tsx');
 
-    expect(homePage).toContain("category: 'sales' as const");
-    expect(homePage).toContain("category: 'cooling' as const");
-    expect(homePage).toContain("category: 'exhibition' as const");
+    expect(homePage).toContain("['sales', 'cooling', 'exhibition'] as ModelCategory[]");
+    expect(homePage).toContain('entry.translations[lang].name');
+    expect(homePage).toContain('entry.translations[lang].description');
+    expect(homePage).toContain('/images/models/th-523t-01/homepage-preview.webp');
     expect(homePage).toContain("onNavigate('model-category', { category })");
     expect(modelsPage).not.toContain("t('models_hero_desc')");
   });
