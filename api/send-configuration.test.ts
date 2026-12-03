@@ -65,6 +65,18 @@ describe('configurator Resend function', () => {
     })).toThrow('invalid_pdf');
   });
 
+  it('accepts realistic configurator PDFs up to three megabytes', () => {
+    const realisticPdf = Buffer.concat([
+      Buffer.from('%PDF-1.4\n'),
+      Buffer.alloc(2_500_000, 1),
+    ]).toString('base64');
+
+    expect(validateConfigurationRequest({
+      ...validRequest(),
+      pdfDataUrl: `data:application/pdf;base64,${realisticPdf}`,
+    }).pdfBase64).toBe(realisticPdf);
+  });
+
   it('sends both emails through Resend from the server', async () => {
     const fetchMock = vi.fn().mockImplementation(() => new Response(JSON.stringify({ id: 'email-id' }), {
       status: 200,

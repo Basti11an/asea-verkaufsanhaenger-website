@@ -20,8 +20,10 @@ type ResendErrorBody = {
   statusCode?: number;
 };
 
-const MAX_REQUEST_BYTES = 3_500_000;
-const MAX_PDF_BYTES = 2_000_000;
+// Base64 adds roughly one third to the PDF size. Keep the request below
+// Vercel's function payload limit while allowing real configurator captures.
+const MAX_REQUEST_BYTES = 4_200_000;
+const MAX_PDF_BYTES = 3_000_000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function getEnv(name: string) {

@@ -71,7 +71,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
         title: 'Kontaktformular, E-Mail und Telefon',
         paragraphs: [
           'Wenn Sie ASEA per Formular, E-Mail oder Telefon kontaktieren, werden Ihre Angaben zur Bearbeitung der Anfrage und für mögliche Anschlussfragen verarbeitet. Name, E-Mail und Nachricht sind für eine Formularanfrage erforderlich; die Telefonnummer ist optional.',
-          'Das Kontaktformular speichert die Anfrage in Supabase, damit sie im geschützten Adminbereich bearbeitet und dokumentiert werden kann. Zusätzlich werden über EmailJS eine interne Benachrichtigung und eine Bestätigung an die angegebene Kunden-E-Mail ausgelöst.',
+          'Das Kontaktformular speichert die Anfrage in Supabase, damit sie im geschützten Adminbereich bearbeitet und dokumentiert werden kann. Zusätzlich werden über Resend eine interne Benachrichtigung und eine Bestätigung an die angegebene Kunden-E-Mail ausgelöst.',
           'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO für vorvertragliche oder vertragliche Anfragen, sonst Art. 6 Abs. 1 lit. f DSGVO für die sachliche Bearbeitung eingehender Kommunikation. Die Daten werden nur so lange aufbewahrt, wie es für die Bearbeitung, Nachweise oder gesetzliche Pflichten erforderlich ist.',
         ],
       },
@@ -165,7 +165,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
         title: 'Contact Form, Email and Phone',
         paragraphs: [
           'If you contact ASEA by form, email or phone, your details are processed to handle the request and possible follow-up questions. Name, email and message are required for a form enquiry; the phone number is optional.',
-          'The contact form stores the enquiry in Supabase so that it can be processed and documented in the protected admin area. In addition, EmailJS triggers an internal notification and a confirmation to the customer email address provided.',
+          'The contact form stores the enquiry in Supabase so that it can be processed and documented in the protected admin area. In addition, Resend sends an internal notification and a confirmation to the customer email address provided.',
           'The legal basis is Art. 6(1)(b) GDPR for pre-contractual or contractual enquiries, otherwise Art. 6(1)(f) GDPR for proper handling of incoming communication. Data is retained only as long as necessary for processing, evidence or statutory obligations.',
         ],
       },
@@ -259,7 +259,7 @@ const COPY: Record<Lang, PrivacyCopy> = {
         title: 'Kontaktný formulár, e-mail a telefón',
         paragraphs: [
           'Ak kontaktujete ASEA formulárom, e-mailom alebo telefonicky, vaše údaje sa spracúvajú na vybavenie požiadavky a prípadných doplňujúcich otázok. Meno, e-mail a správa sú pri formulári potrebné; telefónne číslo je voliteľné.',
-          'Kontaktný formulár ukladá požiadavku v Supabase, aby ju bolo možné spracovať a zdokumentovať v chránenom administračnom priestore. EmailJS zároveň odošle interné upozornenie a potvrdenie na uvedenú e-mailovú adresu zákazníka.',
+          'Kontaktný formulár ukladá požiadavku v Supabase, aby ju bolo možné spracovať a zdokumentovať v chránenom administračnom priestore. Resend zároveň odošle interné upozornenie a potvrdenie na uvedenú e-mailovú adresu zákazníka.',
           'Právnym základom je čl. 6 ods. 1 písm. b GDPR pre predzmluvné alebo zmluvné požiadavky, inak čl. 6 ods. 1 písm. f GDPR pre vecné spracovanie prichádzajúcej komunikácie. Údaje sa uchovávajú len tak dlho, ako je potrebné na spracovanie, dôkazné účely alebo zákonné povinnosti.',
         ],
       },

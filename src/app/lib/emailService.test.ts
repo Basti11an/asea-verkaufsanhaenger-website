@@ -1,37 +1,37 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { sendContactRequestEmails } from './emailService';
 
-const { sendMock } = vi.hoisted(() => ({ sendMock: vi.fn() }));
+const request = {
+  name: 'Max Mustermann',
+  email: 'max@example.at',
+  phone: '+43 123 456',
+  subject: 'Kontaktanfrage',
+  message: 'Bitte um Rückruf.',
+  source: 'contact',
+};
 
-vi.mock('@emailjs/browser', () => ({ default: { send: sendMock } }));
+describe('contact email service', () => {
+  afterEach(() => vi.unstubAllGlobals());
 
-describe('EmailJS contact form', () => {
-  beforeEach(() => {
-    vi.resetModules();
-    vi.useFakeTimers();
-    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'service_test');
-    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'public_test');
-    vi.stubEnv('VITE_EMAILJS_INTERNAL_TEMPLATE_ID', 'template_internal');
-    vi.stubEnv('VITE_EMAILJS_CUSTOMER_TEMPLATE_ID', 'template_customer');
-    vi.stubEnv('VITE_EMAILJS_INTERNAL_RECIPIENT', 'asea@example.at');
-    sendMock.mockReset().mockResolvedValue({ status: 200, text: 'OK' });
+  it('sends the contact request through the server route', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await sendContactRequestEmails(request);
+
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/send-contact');
+    expect(JSON.parse(String(fetchMock.mock.calls[0][1]?.body))).toEqual({
+      name: request.name,
+      email: request.email,
+      phone: request.phone,
+      subject: request.subject,
+      message: request.message,
+    });
   });
 
-  it('still sends the contact request and customer confirmation through EmailJS', async () => {
-    const { sendContactRequestEmails } = await import('./emailService');
-    const sending = sendContactRequestEmails({
-      name: 'Max Mustermann',
-      email: 'max@example.at',
-      phone: '+43 123 456',
-      subject: 'Kontaktanfrage',
-      message: 'Bitte um Rückruf.',
-    });
-    await vi.runAllTimersAsync();
-    await sending;
-
-    expect(sendMock).toHaveBeenCalledTimes(2);
-    expect(sendMock.mock.calls[0][1]).toBe('template_internal');
-    expect(sendMock.mock.calls[1][1]).toBe('template_customer');
-    expect(sendMock.mock.calls[0][2].to_email).toBe('asea@example.at');
-    expect(sendMock.mock.calls[1][2].to_email).toBe('max@example.at');
+  it('reports a failed server delivery to the form', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 502 })));
+    await expect(sendContactRequestEmails(request)).rejects.toThrow('contact_email_failed_502');
   });
 });
