@@ -39,7 +39,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <ImageWithFallback
           src="/images/asea-startseite-verkaufsanhaenger.jpg"
           alt={t('home_hero_alt')}
-          className="absolute inset-0 w-full h-full object-contain"
+          className="absolute inset-0 h-full w-full object-cover md:object-contain"
           loading="eager"
           fetchPriority="high"
           width={3361}

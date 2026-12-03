@@ -573,7 +573,7 @@ function applySeoForPage(page: string, lang: Lang, navData?: any) {
       ? `${SITE_ORIGIN}${categoryImage}`
       : DEFAULT_OG_IMAGE;
   upsertMetaByProperty('og:image', shareImage);
-  upsertMetaByProperty('og:image:alt', page === 'model-detail'
+  upsertMetaByProperty('og:image:alt', page === 'model-detail' && navData?.model?.name
     ? navData.model.name
     : page === 'model-category'
       ? getBreadcrumbName(page, lang, navData)
