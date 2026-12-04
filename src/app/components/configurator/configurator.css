@@ -145,6 +145,28 @@
   opacity: 0.58;
 }
 
+.asea-configurator .asea-config-tutorial-start {
+  grid-column: 3;
+  justify-self: end;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d6dad2;
+  color: #50554e;
+  background: #fff;
+  font-weight: 580;
+  white-space: nowrap;
+}
+
+.asea-configurator .asea-config-tutorial-start:hover:not(:disabled) {
+  border-color: var(--bronze);
+  color: var(--bronze-dark);
+}
+
+.asea-configurator .asea-config-tutorial-start:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
 .asea-config-workspace {
   display: contents;
 }
@@ -1339,6 +1361,10 @@
   }
 
   .asea-view-switcher button span {
+    display: none;
+  }
+
+  .asea-config-tutorial-start span {
     display: none;
   }
 

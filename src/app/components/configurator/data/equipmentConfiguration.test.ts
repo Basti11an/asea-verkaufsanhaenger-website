@@ -159,7 +159,23 @@ describe("configurable equipment rules", () => {
     expect(removed.items).toHaveLength(0);
 
     const anotherCabinet = addEquipment(createDefaultEquipmentConfiguration(), "wall-cabinet", "closed-wall");
-    expect(anotherCabinet.item).toMatchObject({ productId: "wall-cabinet", side: "closed-wall" });
+    expect(anotherCabinet.item).toBeNull();
+    expect(anotherCabinet.collisionWith).toBe("no-space");
+  });
+
+  it("prevents a wall cabinet from overlapping an extractor hood", () => {
+    const hood = addEquipment({ items: [] }, "extractor-hood", "closed-wall");
+    const cabinet: EquipmentPlacement = {
+      id: "cabinet", productId: "wall-cabinet", side: "closed-wall", centerCm: hood.item!.centerCm,
+    };
+    expect(findConfigurationCollision(hood.state, cabinet)).toBe("hood-cabinet");
+    expect(findConfigurationCollision({ items: [cabinet] }, hood.item!)).toBe("hood-cabinet");
+
+    const defaultState = createDefaultEquipmentConfiguration();
+    const standardCabinet = defaultState.items.find((item) => item.productId === "wall-cabinet")!;
+    const moved = moveEquipment(defaultState, standardCabinet.id, 100.5);
+    expect(moved.collisionWith).toBe("hood-cabinet");
+    expect(moved.state).toBe(defaultState);
   });
 
   it("keeps hygiene and wall cabinet on the rear side", () => {

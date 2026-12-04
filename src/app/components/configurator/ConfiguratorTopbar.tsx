@@ -1,4 +1,4 @@
-import { ArrowLeft, Box, PanelTop, Store, Warehouse } from "lucide-react";
+import { ArrowLeft, BookOpen, Box, PanelTop, Store, Warehouse } from "lucide-react";
 import type { ConfiguratorView } from "./types";
 import { useConfiguratorCopy } from "./copy";
 
@@ -7,6 +7,7 @@ type ConfiguratorTopbarProps = {
   disabled: boolean;
   onBack: () => void;
   onViewChange: (view: ConfiguratorView) => void;
+  onTutorialStart: () => void;
 };
 
 const views = [
@@ -16,7 +17,7 @@ const views = [
   { id: "rear", icon: Warehouse },
 ] as const;
 
-export function ConfiguratorTopbar({ view, disabled, onBack, onViewChange }: ConfiguratorTopbarProps) {
+export function ConfiguratorTopbar({ view, disabled, onBack, onViewChange, onTutorialStart }: ConfiguratorTopbarProps) {
   const { text } = useConfiguratorCopy();
 
   return (
@@ -46,6 +47,10 @@ export function ConfiguratorTopbar({ view, disabled, onBack, onViewChange }: Con
           </button>
         ))}
       </div>
+      <button type="button" className="asea-config-tutorial-start" onClick={onTutorialStart} disabled={disabled}>
+        <BookOpen size={16} aria-hidden="true" />
+        <span>{text("tutorialStart")}</span>
+      </button>
     </header>
   );
 }

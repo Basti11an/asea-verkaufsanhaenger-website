@@ -62,10 +62,7 @@ export function EquipmentEditor({
         ? text("fryerMoveHelp")
         : text("equipmentMoveHelp");
   const defaultCenter = definition.defaultCenterCm[placement.side];
-  const fixedPositionLabel = definition.placementType === "cross"
-    ? text("crossTrailerEnd")
-    : text("rearRightCorner");
-  const accessoryRules = getAccessoryRules(placement);
+  const accessoryRules = getAccessoryRules(placement).filter((rule) => rule.requirement !== "required");
   const supportsCrossPlacement = Boolean(definition.crossPlacement);
   const isCrossPlacement = placement.placementKey === "trailer-end";
   const canMoveAlongSide = definition.placementType === "side" && !isCrossPlacement;
@@ -173,14 +170,6 @@ export function EquipmentEditor({
           </div>
         </>
       )}
-      {(definition.placementType === "cross" || definition.placementType === "fixed") && (
-        <>
-          <div className="asea-editor-field-label">{text("position")}</div>
-          <div className="asea-editor-readonly-value">{fixedPositionLabel}</div>
-        </>
-      )}
-      <div className="asea-editor-field-label">{text("equipmentWidth")}</div>
-      <div className="asea-editor-readonly-value">{definition.displayWidthCm ?? definition.widthCm} cm</div>
       {canMoveAlongSide && (
         <>
           <div className="asea-editor-field-label">{text("centerFromLeft")}</div>

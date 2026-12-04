@@ -59,6 +59,12 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
     setSelectedEquipmentId(null);
   }
 
+  function startTutorial() {
+    setStarted(true);
+    handleTutorialStepChange(0);
+    setTutorialActive(true);
+  }
+
   function selectEquipment(equipmentId: string) {
     if (!equipmentState.items.some((item) => item.id === equipmentId)) return;
     setStarted(true);
@@ -96,6 +102,8 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
             ? "wheelArchNotice"
             : result.collisionWith === "sink-clearance"
               ? "sinkClearanceNotice"
+              : result.collisionWith === "hood-cabinet"
+                ? "hoodCabinetNotice"
               : "collisionNotice"),
           "placement-collision",
         );
@@ -114,7 +122,7 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
   function handleEquipmentSideChange(equipmentId: string, side: "closed-wall" | "sales-hatch") {
     const result = moveEquipmentSide(equipmentState, equipmentId, side);
     if (result.collisionWith) {
-      showNotice(text("noSpaceNotice"));
+      showNotice(text(result.collisionWith === "hood-cabinet" ? "hoodCabinetNotice" : "noSpaceNotice"));
       return;
     }
     setEquipmentState(result.state);
@@ -170,7 +178,7 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
         <p>{text("device")}</p>
       </div>
       <div className="asea-config-desktop">
-        <ConfiguratorTopbar view={view} disabled={!started} onBack={onBack} onViewChange={setView} />
+        <ConfiguratorTopbar view={view} disabled={!started} onBack={onBack} onViewChange={setView} onTutorialStart={startTutorial} />
         <div className="asea-config-workspace">
           <main className="asea-config-stage" data-tour="viewport">
             <ConfiguratorScene
@@ -183,11 +191,7 @@ export function ConfiguratorLayout({ onBack }: ConfiguratorLayoutProps) {
             />
             <StartOverlay
               visible={!started}
-              onTutorialStart={() => {
-                setStarted(true);
-                handleTutorialStepChange(0);
-                setTutorialActive(true);
-              }}
+              onTutorialStart={startTutorial}
               onDirectStart={() => setStarted(true)}
             />
           </main>

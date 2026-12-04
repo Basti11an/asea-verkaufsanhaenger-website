@@ -514,7 +514,8 @@ export const ConfiguratorScene = forwardRef<ConfiguratorSceneHandle, Configurato
     const equipmentGroups = new Map<string, Group>();
     const brushedSteelRoughnessMap = createBrushedSteelRoughnessMap();
     let highlightedGroup: Group | null = null;
-    let highlightStartedAt = 0;
+    let highlightedEquipmentId: string | null = null;
+    const originalHighlights = new Map<MeshStandardMaterial, { color: number; emissive: number; intensity: number }>();
     let assets: ModelAssets = {};
     const scene = new Scene();
     const camera = new PerspectiveCamera(cameraPresets.three.fov, 1, 0.05, 100);
@@ -567,6 +568,10 @@ export const ConfiguratorScene = forwardRef<ConfiguratorSceneHandle, Configurato
       const activeIds = new Set(state.items.map((item) => item.id));
       equipmentGroups.forEach((group, id) => {
         if (activeIds.has(id)) return;
+        if (group === highlightedGroup) {
+          clearHighlight();
+          highlightedGroup = null;
+        }
         group.parent?.remove(group);
         disposeGroup(group);
         equipmentGroups.delete(id);
@@ -575,6 +580,10 @@ export const ConfiguratorScene = forwardRef<ConfiguratorSceneHandle, Configurato
         let group = equipmentGroups.get(item.id);
         const visualKey = `${item.productId}:${item.side}:${item.placementKey ?? "side"}:${item.widthCm ?? "default"}`;
         if (group && group.userData.visualKey !== visualKey) {
+          if (group === highlightedGroup) {
+            clearHighlight();
+            highlightedGroup = null;
+          }
           group.removeFromParent();
           disposeGroup(group);
           equipmentGroups.delete(item.id);
@@ -608,22 +617,37 @@ export const ConfiguratorScene = forwardRef<ConfiguratorSceneHandle, Configurato
       }
       applySelectedWorktopMaterial(worktopMaterialRef.current);
       applyViewVisibility(viewRef.current);
+      if (highlightedEquipmentId && !highlightedGroup) highlightEquipment(highlightedEquipmentId);
     };
     const clearHighlight = () => {
+      originalHighlights.forEach(({ color, emissive, intensity }, material) => {
+        material.color.setHex(color);
+        material.emissive.setHex(emissive);
+        material.emissiveIntensity = intensity;
+      });
+      originalHighlights.clear();
+    };
+    const highlightEquipment = (equipmentId: string | null) => {
+      clearHighlight();
+      highlightedEquipmentId = equipmentId;
+      highlightedGroup = equipmentId ? equipmentGroups.get(equipmentId) ?? null : null;
       highlightedGroup?.traverse((object) => {
         if (!(object instanceof Mesh)) return;
         const materials = Array.isArray(object.material) ? object.material : [object.material];
         materials.forEach((material) => {
           if (!(material instanceof MeshStandardMaterial)) return;
-          material.emissive.setRGB(0, 0, 0);
-          material.emissiveIntensity = 0;
+          if (!originalHighlights.has(material)) {
+            originalHighlights.set(material, {
+              color: material.color.getHex(),
+              emissive: material.emissive.getHex(),
+              intensity: material.emissiveIntensity,
+            });
+          }
+          material.color.setHex(0x00a8cb);
+          material.emissive.setHex(0x007fa3);
+          material.emissiveIntensity = 1.5;
         });
       });
-    };
-    const highlightEquipment = (equipmentId: string | null) => {
-      clearHighlight();
-      highlightedGroup = equipmentId ? equipmentGroups.get(equipmentId) ?? null : null;
-      highlightStartedAt = highlightedGroup ? performance.now() : 0;
       requestRender();
     };
     const captureConfigurationViews = () => {
@@ -668,26 +692,8 @@ export const ConfiguratorScene = forwardRef<ConfiguratorSceneHandle, Configurato
       const cameraMoving = cameraController.update(Math.min(timer.getDelta(), 0.05));
       controls.enabled = startedRef.current && viewRef.current === "three" && !cameraController.isAnimating;
       const orbitMoving = controls.enabled && controls.update();
-      if (highlightedGroup) {
-        const elapsed = performance.now() - highlightStartedAt;
-        if (elapsed >= 4000 || !highlightedGroup.parent) {
-          clearHighlight();
-          highlightedGroup = null;
-        } else {
-          const pulse = 0.35 + (Math.sin(elapsed / 150) + 1) * 0.16;
-          highlightedGroup.traverse((object) => {
-            if (!(object instanceof Mesh)) return;
-            const materials = Array.isArray(object.material) ? object.material : [object.material];
-            materials.forEach((material) => {
-              if (!(material instanceof MeshStandardMaterial)) return;
-              material.emissive.setRGB(0.9 * pulse, 0.04 * pulse, 0.04 * pulse);
-              material.emissiveIntensity = 1.8;
-            });
-          });
-        }
-      }
       renderer.render(scene, camera);
-      if (cameraMoving || orbitMoving || highlightedGroup) requestRender();
+      if (cameraMoving || orbitMoving) requestRender();
     }
     requestRender();
 

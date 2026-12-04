@@ -557,6 +557,17 @@ export function findConfigurationCollision(
   const itemInterval = interval(centerCm, collisionWidthCm(item, definition));
   const requestedSides = occupiedSides(item, definition, requestedSide);
 
+  if (requestedSide === "closed-wall" && (item.productId === "wall-cabinet" || item.productId === "extractor-hood")) {
+    const blockingProduct = item.productId === "wall-cabinet" ? "extractor-hood" : "wall-cabinet";
+    const blockedBy = state.items.find((other) => {
+      if (other.id === item.id || other.productId !== blockingProduct || other.side !== "closed-wall") return false;
+      const otherDefinition = equipmentPlacementDefinitions[other.productId];
+      const otherInterval = interval(other.centerCm, collisionWidthCm(other, otherDefinition));
+      return intervalsOverlap(itemInterval.startCm, itemInterval.endCm, otherInterval.startCm, otherInterval.endCm);
+    });
+    if (blockedBy) return "hood-cabinet";
+  }
+
   if (definition.avoidsWheelArch && overlapsWheelArch(centerCm, definition.widthCm)) return "wheel-arch";
 
   if (requestedSides.includes(fixedGasCabinet.side)

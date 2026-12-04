@@ -31,6 +31,11 @@ const copy = {
   startButton: ["Konfiguration starten", "Start configuration", "Spustiť konfiguráciu"],
   tutorialChoiceTitle: ["Wie möchtest du starten?", "How would you like to start?", "Ako chcete začať?"],
   tutorialStart: ["Tutorial starten", "Start tutorial", "Spustiť návod"],
+  hoodCabinetNotice: [
+    "Ein Hängeschrank darf nicht unter einem Dunstabzug stehen.",
+    "A wall cabinet cannot be placed underneath an extractor hood.",
+    "Závesná skrinka nesmie byť pod odsávačom pár.",
+  ],
   tutorialStartHint: ["In wenigen Schritten erklärt", "Explained in a few steps", "Vysvetlené v niekoľkých krokoch"],
   tutorialDirect: ["Direkt konfigurieren", "Configure directly", "Konfigurovať priamo"],
   tutorialBack: ["Zurück", "Back", "Späť"],
