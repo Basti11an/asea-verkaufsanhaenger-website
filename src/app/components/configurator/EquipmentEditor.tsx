@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { useConfiguratorCopy } from "./copy";
 import { productById } from "./data/products";
 import { productDescriptions } from "./data/productDescriptions";
+import { doorSideCoordinateCm } from "./data/positionReference";
 import {
   equipmentPlacementDefinitions,
   getAccessoryRules,
@@ -60,6 +61,7 @@ export function EquipmentEditor({
   const supportsCrossPlacement = Boolean(definition.crossPlacement);
   const isCrossPlacement = placement.placementKey === "trailer-end";
   const canMoveAlongSide = definition.placementType === "side" && !isCrossPlacement;
+  const doorSideCenterCm = doorSideCoordinateCm(placement.centerCm);
 
   return (
     <section className="asea-equipment-editor" aria-label={text("editEquipment")} data-tour="product-editor">
@@ -166,18 +168,19 @@ export function EquipmentEditor({
       )}
       {canMoveAlongSide && (
         <>
-          <div className="asea-editor-field-label">{text("centerFromLeft")}</div>
+          <div className="asea-editor-field-label">{text("centerFromDoorSide")}</div>
           <label className="asea-editor-slider" htmlFor="equipment-position" data-tour="position-slider">
-        <span>{text("centerFromLeft")}</span>
         <input
           id="equipment-position"
           type="range"
-          min={definition.minCenterCm}
-          max={definition.maxCenterCm}
+          aria-label={text("centerFromDoorSide")}
+          dir="rtl"
+          min={doorSideCoordinateCm(definition.maxCenterCm)}
+          max={doorSideCoordinateCm(definition.minCenterCm)}
           step={0.5}
-          value={placement.centerCm}
+          value={doorSideCenterCm}
           onChange={(event) => {
-            const nextValue = Number(event.target.value);
+            const nextValue = doorSideCoordinateCm(Number(event.target.value));
             pendingRangeValue.current = nextValue;
             onEquipmentCenterChange(placement.id, nextValue, false);
           }}
@@ -206,13 +209,13 @@ export function EquipmentEditor({
         <div>
           <input
             type="number"
-            min={definition.minCenterCm}
-            max={definition.maxCenterCm}
+            min={doorSideCoordinateCm(definition.maxCenterCm)}
+            max={doorSideCoordinateCm(definition.minCenterCm)}
             step={0.5}
-            value={placement.centerCm}
-            aria-label={text("centerFromLeft")}
+            value={doorSideCenterCm}
+            aria-label={text("centerFromDoorSide")}
             onChange={(event) => {
-              const nextValue = Number(event.target.value);
+              const nextValue = doorSideCoordinateCm(Number(event.target.value));
               pendingRangeValue.current = nextValue;
               onEquipmentCenterChange(placement.id, nextValue, false);
             }}

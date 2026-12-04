@@ -145,7 +145,11 @@ const copy = {
     "Umiestňovanie produktov bude doplnené v ďalšom kroku.",
   ],
   position: ["Position", "Position", "Poloha"],
-  centerFromLeft: ["Mittelpunkt von links", "Centre from the left", "Stred zľava"],
+  centerFromDoorSide: [
+    "Gerätemitte ab Türseite (von vorne rechts)",
+    "Appliance centre from the door side (front-view right)",
+    "Stred zariadenia od strany dverí (pri pohľade spredu vpravo)",
+  ],
   allowedSide: ["Erlaubte Seite", "Allowed side", "Povolená strana"],
   installationPosition: ["Einbauposition", "Installation position", "Montážna poloha"],
   closedWall: ["Hinten", "Rear", "Vzadu"],

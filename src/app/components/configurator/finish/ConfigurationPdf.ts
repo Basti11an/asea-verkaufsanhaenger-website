@@ -1,5 +1,6 @@
 import { getConfigurationRows } from "../data/configurationSummary";
 import { trailerConfiguration } from "../data/defaultConfiguration";
+import { doorSideCoordinateCm } from "../data/positionReference";
 import type { EquipmentConfigurationState } from "../data/equipmentConfiguration";
 import type { ConfigurationScreenshots } from "../three/configurationScreenshots";
 import type { ConfigurationCustomer } from "./finishValidation";
@@ -131,7 +132,7 @@ function addDetailRows(
   pdf.setFontSize(Math.max(6.8, Math.min(8.5, rowHeight + 1.5)));
   pdf.text("Produkt", 18, y);
   pdf.text("Breite", 119, y);
-  pdf.text("Position (Mitte von links)", 148, y);
+  pdf.text("Mitte ab Türseite (rechts)", 148, y, { maxWidth: 44 });
   y += rowHeight * 0.75;
   pdf.setDrawColor(218, 216, 210);
   pdf.setLineWidth(0.2);
@@ -144,7 +145,7 @@ function addDetailRows(
     pdf.setTextColor(...INK);
     pdf.text(row.name, 18, y, { maxWidth: 96 });
     pdf.text(formatCm(row.widthCm), 119, y);
-    pdf.text(row.note ?? formatCm(row.centerCm), 148, y, { maxWidth: 44 });
+    pdf.text(formatCm(doorSideCoordinateCm(row.centerCm)), 148, y, { maxWidth: 44 });
     y += rowHeight;
   });
   return y;
