@@ -1,6 +1,8 @@
 import { ChefHat, ChevronLeft, ChevronRight, Droplets, PanelsTopLeft, Refrigerator, Warehouse } from "lucide-react";
 import { useRef, useState } from "react";
 import { products } from "./data/products";
+import { productDescriptions } from "./data/productDescriptions";
+import { isConfigurableProductId } from "./data/productPlacement";
 import type { ProductCategory, ProductDefinition } from "./types";
 import { useConfiguratorCopy } from "./copy";
 
@@ -23,7 +25,7 @@ export function ProductBar({ onProductClick, editing, worktopMaterial, onWorktop
   const { text, name } = useConfiguratorCopy();
   const stripRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<ProductCategory>("cooking");
-  const [hoverInfo, setHoverInfo] = useState<{ name: string; left: number; top: number } | null>(null);
+  const [hoverInfo, setHoverInfo] = useState<{ name: string; description: string; left: number; top: number } | null>(null);
   const visibleProducts = products.filter((product) => product.active && product.category === activeCategory);
   const isWorktopMaterialCategory = activeCategory === "worktops";
   const scroll = (direction: -1 | 1) => {
@@ -84,23 +86,28 @@ export function ProductBar({ onProductClick, editing, worktopMaterial, onWorktop
           <div className="asea-product-strip" ref={stripRef} data-tour="product-list">
             {visibleProducts.map((product) => {
               const productName = name(product.name);
+              const description = isConfigurableProductId(product.id) ? name(productDescriptions[product.id]) : "";
+              const showInfo = (element: HTMLButtonElement) => {
+                const rect = element.getBoundingClientRect();
+                const popoverWidth = 270;
+                setHoverInfo({
+                  name: productName,
+                  description,
+                  left: Math.min(Math.max(rect.left + rect.width / 2 - popoverWidth / 2, 8), window.innerWidth - popoverWidth - 8),
+                  top: rect.top - 8,
+                });
+              };
               return (
                 <button
                   key={product.id}
                   type="button"
                   className={`asea-product-card is-${product.category}`}
-                  title={productName}
+                  aria-label={`${productName}. ${description}`}
                   onClick={() => onProductClick(product)}
-                  onMouseEnter={(event) => {
-                    const rect = event.currentTarget.getBoundingClientRect();
-                    const popoverWidth = 210;
-                    setHoverInfo({
-                      name: productName,
-                      left: Math.min(Math.max(rect.left + rect.width / 2 - popoverWidth / 2, 8), window.innerWidth - popoverWidth - 8),
-                      top: rect.top - 8,
-                    });
-                  }}
+                  onMouseEnter={(event) => showInfo(event.currentTarget)}
                   onMouseLeave={() => setHoverInfo(null)}
+                  onFocus={(event) => showInfo(event.currentTarget)}
+                  onBlur={() => setHoverInfo(null)}
                 >
                   <span className="asea-product-image-space" aria-hidden="true" />
                   <span className="asea-product-name">{productName}</span>
@@ -118,6 +125,7 @@ export function ProductBar({ onProductClick, editing, worktopMaterial, onWorktop
           style={{ left: hoverInfo.left, top: hoverInfo.top }}
         >
           <strong>{hoverInfo.name}</strong>
+          <p>{hoverInfo.description}</p>
         </div>
       )}
     </section>

@@ -506,6 +506,13 @@
   line-height: 1.35;
 }
 
+.asea-editor-description {
+  margin: 0 0 5px;
+  color: #5e635c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 .asea-editor-field-label {
   margin-top: 4px;
   color: #777b74;
@@ -945,7 +952,7 @@
 .asea-product-popover {
   position: fixed;
   z-index: 40;
-  width: 210px;
+  width: 270px;
   transform: translateY(-100%);
   padding: 9px 10px;
   border: 1px solid #d9d4cb;
@@ -956,6 +963,11 @@
   font-size: 11px;
   line-height: 1.35;
   pointer-events: none;
+}
+
+.asea-product-popover p {
+  margin: 5px 0 0;
+  color: #5e635c;
 }
 
 .asea-configurator .asea-product-card:hover {

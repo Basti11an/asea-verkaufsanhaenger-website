@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, Check, MoveHorizontal, RotateCcw, Trash2, X 
 import { useRef } from "react";
 import { useConfiguratorCopy } from "./copy";
 import { productById } from "./data/products";
+import { productDescriptions } from "./data/productDescriptions";
 import {
   equipmentPlacementDefinitions,
   getAccessoryRules,
@@ -54,13 +55,6 @@ export function EquipmentEditor({
   const product = productById.get(placement.productId);
   if (!product) return null;
 
-  const help = placement.productId === "hygiene-area"
-    ? text("hygieneMoveHelp")
-    : placement.productId === "gas-griddle"
-      ? text("gasGriddleMoveHelp")
-      : placement.productId === "fryer" || placement.productId === "double-fryer" || placement.productId === "extractor-hood"
-        ? text("fryerMoveHelp")
-        : text("equipmentMoveHelp");
   const defaultCenter = definition.defaultCenterCm[placement.side];
   const accessoryRules = getAccessoryRules(placement).filter((rule) => rule.requirement !== "required");
   const supportsCrossPlacement = Boolean(definition.crossPlacement);
@@ -73,9 +67,9 @@ export function EquipmentEditor({
         <MoveHorizontal size={18} aria-hidden="true" />
         <div>
           <strong>{name(product.name)}</strong>
-          <span>{help}</span>
         </div>
       </div>
+      <p className="asea-editor-description">{name(productDescriptions[placement.productId])}</p>
       {accessoryRules.length > 0 && (
         <div className="asea-editor-accessories">
           <div className="asea-editor-field-label">{text("accessories")}</div>
